@@ -1,0 +1,1866 @@
+{
+ "recipes": [
+  {
+   "title": "Zakwas buraczany",
+   "slug": "zakwas-buraczany",
+   "instructions": "Buraki obierz i pokrój w kostkę. Obierz 4 ząbki czosnku i przekrój na pół. Dwa ząbki zostaw w skórce i lekko zmiażdż. Do słoja wrzuć wszystkie składniki. Zalej wszystko przegotowaną letnią wodą, jedna łyżeczka soli na 1 l. wody. Woda powinna sięgać przynajmniej 2 cm ponad buraki. Przykryj słój, postaw naczynie w ciepły miejscu na 4-8 dni. Po dwóch dniach zbierz zgromadzoną na wierzchu pianę. Im dłużej postoi, tym będzie bardziej kwaskowy.",
+   "servings": 12,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 172,
+   "lines": [
+    {
+     "quantity": 1500.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "buraki"
+    },
+    {
+     "quantity": 6.0,
+     "unit": "ząbki",
+     "position": 1,
+     "ingredient": "czosnek"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "liście laurowe"
+    },
+    {
+     "quantity": 6.0,
+     "unit": "kulki",
+     "position": 3,
+     "ingredient": "ziele angielskie"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "łyżeczka",
+     "position": 4,
+     "ingredient": "pieprz ziarnisty"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżeczka",
+     "position": 5,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 2000.0,
+     "unit": "ml",
+     "position": 6,
+     "ingredient": "woda letnia przegotowana"
+    }
+   ]
+  },
+  {
+   "title": "Barszcz czerwony na zakwasie",
+   "slug": "barszcz-czerwony-na-zakwasie",
+   "instructions": "Warzywa obierz i do dużego garnka wrzuć wraz z czosnkiem i suszonymi grzybami oraz przyprawami. Zagotuj na średnim ogniu i gotuj przez godzinę. Zdejmij garnek z gazu, przecedź barszcz, dolej zakwas. Dopraw mielonym pierzem i solą. Nie wolno juz teraz zagotować, bo straci piękny kolor. Dla polepszenia smaku dodajemy roztarty czosnek.",
+   "servings": 4,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 147,
+   "lines": [
+    {
+     "quantity": 1500.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "buraki ćwikłowe"
+    },
+    {
+     "quantity": 400.0,
+     "unit": "ml",
+     "position": 1,
+     "sub_recipe": "zakwas-buraczany"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "marchewka"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "pietruszka"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 4,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "szt",
+     "position": 5,
+     "ingredient": "seler"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "ząbki",
+     "position": 6,
+     "ingredient": "czosnek"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szt",
+     "position": 7,
+     "ingredient": "grzyby suszone"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szt",
+     "position": 8,
+     "ingredient": "liście laurowe"
+    },
+    {
+     "quantity": 10.0,
+     "unit": "kulki",
+     "position": 9,
+     "ingredient": "ziele angielskie"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "łyżeczka",
+     "position": 10,
+     "ingredient": "pieprz ziarnisty"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 11,
+     "ingredient": "majeranek"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 12,
+     "ingredient": "lubczyk"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 13,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 14,
+     "ingredient": "sól"
+    }
+   ]
+  },
+  {
+   "title": "Naleśniki bezglutenowe",
+   "slug": "nalesniki-bezglutenowe",
+   "instructions": "W garnku roztrzepujemy jajko z solą. Dodajemy kubek mąki i wlewamy połowę mleka. Mieszamy na gładką masę. Dodajemy drugi kubek mąki i drugą porcję mleka. Ponownie mieszamy na gładką masę.\nRozgrzaną patelnię smarujemy masłem. Wlewamy niecałą chochelkę ciasta naleśnikowego na patelnię. Smażymy z obu stron odwracając na drugą stronę, gdy ciasto na brzegach patelni odkleja się. Przed każdym następnym wlaniem ciasta mieszamy je trzepaczką, aby pozbyć się grudek, które opadają na dno garnka.",
+   "servings": 12,
+   "source_year": 2013,
+   "source_title": "Magia Agi",
+   "author": "Agnieszka",
+   "lines": [
+    {
+     "quantity": 250.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "mąka ziemniaczana"
+    },
+    {
+     "quantity": 250.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "mąka ryżowa"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 2,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 500.0,
+     "unit": "ml",
+     "position": 3,
+     "ingredient": "mleko"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 4,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 5,
+     "ingredient": "masło klarowane"
+    }
+   ]
+  },
+  {
+   "title": "Krokiety z łososiem i szpinakiem",
+   "slug": "krokiety-z-lososiem-i-szpinakiem",
+   "instructions": "Cebulę obierz, drobno posiekaj i zezłoć na tłuszczu. Dodaj mrożony szpinak i podgrzewaj, aż zmięknie. OdkRyj pokrywkę i duś do czasu, aż nadmiar wody wyparuje.\nŁososia cienko posiekaj.\nWymieszaj szpinak z łososiem oraz posiekany koperek. Dopraw pierzem, solą i sokiem z cytryny\nPosmaruj połowę naleśnika farszem zwiń w rulon. Przekrój na pół, obtocz w roztrzepanym jajku i mące kukurydzianej. Podsmaż z obu stron i podawaj. Najlepiej smakuje świeżuchne, podane zaraz po przygotowaniu.",
+   "servings": 24,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 156,
+   "lines": [
+    {
+     "quantity": 12.0,
+     "unit": "szt",
+     "position": 0,
+     "sub_recipe": "nalesniki-bezglutenowe"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "paczka",
+     "position": 1,
+     "ingredient": "szpinak mrożony"
+    },
+    {
+     "quantity": 200.0,
+     "unit": "g",
+     "position": 2,
+     "ingredient": "filet z łososia"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 4,
+     "ingredient": "pęczek koperku"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 7,
+     "ingredient": "cytryna"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 8,
+     "ingredient": "masło klarowane"
+    }
+   ]
+  },
+  {
+   "title": "Zakwas na żurek gryczany",
+   "slug": "zakwas-na-zurek-gryczany",
+   "instructions": "Czosnek obierz ze skórki pokrój na połówki. Wymieszaj wszystkie składniki w słoiku. Przykryj papierem śniadaniowym i zabezpiecz gumką recepturką. Zostaw na 7 dni w ciepłym miejscu. Zakwas gotowy.",
+   "servings": 6,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 281,
+   "lines": [
+    {
+     "quantity": 120.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "pełnoziarnista mąka gryczana"
+    },
+    {
+     "quantity": 6.0,
+     "unit": "ząbki",
+     "position": 1,
+     "ingredient": "czosnek"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "liście laurowe"
+    },
+    {
+     "quantity": 10.0,
+     "unit": "kulki",
+     "position": 3,
+     "ingredient": "ziele angielskie"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 4,
+     "ingredient": "majeranek"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżka",
+     "position": 5,
+     "ingredient": "woda z kiszonych ogórków"
+    },
+    {
+     "quantity": 800.0,
+     "unit": "ml",
+     "position": 6,
+     "ingredient": "woda letnia przegotowana"
+    }
+   ]
+  },
+  {
+   "title": "Żurek na zakwasie",
+   "slug": "zurek-na-zakwasie",
+   "instructions": "Z warzyw ugotuj wywar. Przecedź i wlej spowrotem do garnka. Dodawaj stopniowo zakwas ciągle mieszając. W mikserze roztrzep jajko ze śmietaną. Wlej powoli do żuru ciągle mieszając. Dopraw solą i pieprzem oraz grzyby, chrzan tarty na Wielkanoc. Podgrzewaj nieustająco mieszając tak długo, aż na powierzchni żuru zaczną pojawiać się ruchy, co nazywamy, że barszcz \"idzie\". Tedy jest gotowy. Taki gorący podawać.",
+   "servings": 5,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 287,
+   "lines": [
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 0,
+     "sub_recipe": "zakwas-na-zurek-gryczany"
+    },
+    {
+     "quantity": 0.3,
+     "unit": "kubek",
+     "position": 1,
+     "ingredient": "śmietana 18%"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "marchewka"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "pietruszka"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 4,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "ząbki",
+     "position": 5,
+     "ingredient": "czosnek"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 6,
+     "ingredient": "seler"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szt",
+     "position": 7,
+     "ingredient": "liście laurowe"
+    },
+    {
+     "quantity": 6.0,
+     "unit": "kulki",
+     "position": 8,
+     "ingredient": "ziele angielskie"
+    },
+    {
+     "quantity": 8.0,
+     "unit": "szt",
+     "position": 9,
+     "ingredient": "grzyby suszone"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "szt",
+     "position": 10,
+     "ingredient": "pęczek pietruszki"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 11,
+     "ingredient": "majeranek"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 12,
+     "ingredient": "chrzan tarty"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "szt",
+     "position": 13,
+     "ingredient": "jajko"
+    }
+   ]
+  },
+  {
+   "title": "Kotlety rybne",
+   "slug": "kotlety-rybne",
+   "instructions": "Rozmrożoną bardzo dokładnie odciśnij z wody. Zmiel mięso w maszynie na na dużym oczku. Dodaj ugotowaną kaszę jaglaną, pietruszkę oraz przyprawy. Uformuj kotleciki i smaż po 3 min z każdej strony.",
+   "servings": 16,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 267,
+   "lines": [
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "filety rybne"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżka",
+     "position": 1,
+     "ingredient": "kasza jaglana"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "natka pietruszki"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 3,
+     "ingredient": "kurkuma"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 4,
+     "ingredient": "tymianek"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "czosnek niedźwiedzi"
+    },
+    {
+     "quantity": 16.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "mąka kukurydziana"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 7,
+     "ingredient": "masło klarowane"
+    }
+   ]
+  },
+  {
+   "servings": 6,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "title": "Ciasto gryczane na pierogi",
+   "slug": "ciasto-gryczane-na-pierogi",
+   "instructions": "w rondelku zagotuj 300 ml wody z olejem. Kiedy woda zacznie się gotować wsyp do niej partiami 160 gr mąki mieszając energicznie łyżką, by mąka połączyła się z wodą. Masa szybko zgęstnieje. Ugniataj ciasto łyżką aż nie będzie śladu surowej mąki. Odstaw garnek z ognia aby masa przestygła. Na stolnice wysyp resztę mąki (180 gr), wbij dwa jajka i wymieszaj je z mąką. Dodaj zaparzoną mąkę i zagnieć ciasto. Podziel to na 4 części i każdą rozwałkuj na grubość 1 mm. Ciasto połóż na kawałku folii spożywczej aby się nie przyklejało. Z ciasta wykrój kółka za każdym razem zanurzając brzeg szklanki w mące.",
+   "source_page": 369,
+   "lines": [
+    {
+     "quantity": 340.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "pełnoziarnista mąka gryczana"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 1,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżka",
+     "position": 2,
+     "ingredient": "olej rzepakowy"
+    }
+   ]
+  },
+  {
+   "title": "Pierogi z kapustą i grzybami",
+   "slug": "pierogi-z-kapusta-i-grzybami",
+   "instructions": "Ciasto: przygotuj ciasto gryczane na pierogi i wykrój kółka.\nSuszone grzyby namocz przez 3-4 h, ugotuj do miękkości, odsącz i drobno posiekaj. Cebule drobno posiekaj i zezłoć na tłuszczu. Kapustę ugotuj w niewielkiej ilości wody razem z przyprawami do miękkości odcisnąć i drobno posiekać. Do kapusty dodajemy cebulę z grzybami, doprawiamy pieprzem i solą. Farsz gotowy.\nNałóż farsz na kółka ciasta i zlep brzegi. Robimy pierogi, gotujemy na wrzątku delikatnie. Wyciągamy i serwujemy.",
+   "servings": 6,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "lines": [
+    {
+     "sub_recipe": "ciasto-gryczane-na-pierogi",
+     "quantity": 1.0,
+     "unit": "porcja",
+     "position": 0
+    },
+    {
+     "quantity": 500.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "kapusta kiszona"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "paczka",
+     "position": 2,
+     "ingredient": "grzyby suszone"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżeczka",
+     "position": 4,
+     "ingredient": "kminek"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 5,
+     "ingredient": "liście laurowe"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 7,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 10.0,
+     "unit": "g",
+     "position": 8,
+     "ingredient": "masło klarowane"
+    }
+   ],
+   "source_page": 160
+  },
+  {
+   "title": "Kapusta z grochem",
+   "slug": "kapusta-z-grochem",
+   "instructions": "Kapustę gotujemy do miękkości 1 godzinę, groch moczymy przez noc, podwaja swoją objętość.",
+   "servings": 30,
+   "source_year": 2023,
+   "source_title": "Przepis tradycyjny",
+   "author": "Babcia Tereska, pokolenia kucharek Piestraków",
+   "lines": [
+    {
+     "quantity": 3000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "kapusta kiszona"
+    },
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "groch drobniutki perłowy"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "paczka",
+     "position": 2,
+     "ingredient": "grzyby suszone"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 4,
+     "ingredient": "masło"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "ziele angielskie mielone"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 7,
+     "ingredient": "kminek"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 8,
+     "ingredient": "majeranek"
+    }
+   ]
+  },
+  {
+   "title": "Kompot z suszu",
+   "slug": "kompot-z-suszu",
+   "instructions": "Zagotować, dosłodzić, podać",
+   "servings": 16,
+   "source_year": 2023,
+   "source_title": "Przepis tradycyjny",
+   "author": "Babcia Tereska, pokolenia kucharek Piestraków",
+   "lines": [
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "śliwki suszone"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżka",
+     "position": 1,
+     "ingredient": "cukier"
+    }
+   ]
+  },
+  {
+   "title": "Placek Niebo",
+   "slug": "placek-niebo",
+   "instructions": "CIASTO: wszystkie składniki ciasta (3 mąki, 80g cukru, 200 g masła, 3 żółtka) wymieszaj i zagnieć ciasto. Podziel na pół i uformuj dwa placki o wymiarach mniej więcej 35 x 20 cm. Podpiecz w piekarniku nagrzanym do 180 st Celsjusza przez 15 min. do lekkiego zrumienienia. MASA JABŁKOWA: Jabłka obierz i zetrzyj na dużych oczkach. Podduś z cukrem (200g) i 2 łyżeczkami soku z cytryny w garnku z dużym dnem, aż zmiękną i większość płynu odparuje (jednak jabłka powinny zostać wilgotne. Ciepłą masę jabłkową wyłóż na pierwszy upieczony placek i przykryj drugim plackiem. MASA MIGDAŁOWA: migdały zmiel w maszynce i zalej gorącym mlekiem (250 ml). Ostudź a następnie utrzyj z masłem oraz cukrem pudrem. Wyłóż masę migdałową na drugi placekPolewa: w małym garnku umieść 50 gr masła, 5 łyżek cukru, 2 czubate łyżki kakao i 7 łyżeczek wody i podgrzej na małym ogniu. Zdejmij gdy całość zacznie się gotować i ładnie się rozprowadź przestudź nieco i wciąż lekko płyną polej masę migdałową. Ciast przechowuj w lodówce",
+   "servings": 12,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "source_page": 239,
+   "lines": [
+    {
+     "quantity": 140.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "mąka gryczana"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "mąka ryżowa"
+    },
+    {
+     "quantity": 60.0,
+     "unit": "g",
+     "position": 2,
+     "ingredient": "mąka kukurydziana"
+    },
+    {
+     "quantity": 280.0,
+     "unit": "g",
+     "position": 3,
+     "ingredient": "cukier"
+    },
+    {
+     "quantity": 600.0,
+     "unit": "g",
+     "position": 4,
+     "ingredient": "masło"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "szt",
+     "position": 5,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 750.0,
+     "unit": "g",
+     "position": 6,
+     "ingredient": "jabłko"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 7,
+     "ingredient": "cytryna"
+    },
+    {
+     "quantity": 250.0,
+     "unit": "g",
+     "position": 8,
+     "ingredient": "płatki migdałowe"
+    },
+    {
+     "quantity": 250.0,
+     "unit": "ml",
+     "position": 9,
+     "ingredient": "mleko"
+    },
+    {
+     "quantity": 120.0,
+     "unit": "g",
+     "position": 10,
+     "ingredient": "cukier puder"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżka",
+     "position": 11,
+     "ingredient": "kakao"
+    },
+    {
+     "quantity": 7.0,
+     "unit": "łyżeczka",
+     "position": 12,
+     "ingredient": "woda"
+    }
+   ]
+  },
+  {
+   "title": "Pierniczki matyldziowe",
+   "slug": "pierniczki-matyldziowe",
+   "instructions": "Mieszamy suche składniki. Dodajemy pozostałe surowce, mieszamy ręcznie lub mikserem na jednolitą masę wstawiamy do lodówki na 1-2 godz. Na stolnicę posypaną dodatkową mąką ziemniaczaną wykładamy ciasto i rozwałkowujemy małymi porcjami. Piekarnik na 180 st. foremkami wycinamy pierniczki i układamy niezbyt gęsto na blasze. Pieczemy 10-15 min. Wsadzamy do puszki ze skórki z pomarańczy. Gdy ostygną możemy udekorować lukrem lub czekoladą. Przechowujemy w metalowej puszce, będą długo świeże, miękkie i aromatyczne.",
+   "servings": 48,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "lines": [
+    {
+     "quantity": 113.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "mąka ryżowa"
+    },
+    {
+     "quantity": 113.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "mąka ziemniaczana"
+    },
+    {
+     "quantity": 114.0,
+     "unit": "g",
+     "position": 2,
+     "ingredient": "mąka kukurydziana"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 3,
+     "ingredient": "przyprawa do pierników"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 4,
+     "ingredient": "bezglutenowy cukier cynamonowy"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 5,
+     "ingredient": "kakao"
+    },
+    {
+     "quantity": 50.0,
+     "unit": "g",
+     "position": 6,
+     "ingredient": "cukier"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 7,
+     "ingredient": "soda oczyszczona"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 8,
+     "ingredient": "dżem truskawkowy"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżka",
+     "position": 9,
+     "ingredient": "miód"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 10,
+     "ingredient": "ziemniaki"
+    },
+    {
+     "quantity": 60.0,
+     "unit": "g",
+     "position": 11,
+     "ingredient": "masło"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 12,
+     "ingredient": "jajko"
+    }
+   ]
+  },
+  {
+   "title": "Czekolada domowa",
+   "slug": "czekolada-domowa",
+   "instructions": "Do pół szklanki mleka wsyp kakao i mieszaj aż nie będzie grudek. W garnku rozpuszczamy (mieszamy wszystko podczas rozpuszczania) masło z cukrem i dolewamy mlekiem z kakaem (z naszej szklanki). Następnie powoli, cały czas mieszając dodajemy mleko w proszku. Uzyskaną \"czekoladę\" przekładamy do foremki wyłożonej papierem do pieczenia (np. \"keksówki\") i po wystudzeniu wstawiamy na noc do lodówki.",
+   "servings": 12,
+   "source_year": 2015,
+   "source_title": "Święta bez pszenicy",
+   "author": "Marta Szloser, Wanda Gąsiorowska",
+   "lines": [
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 0,
+     "ingredient": "mleko pełne w proszku"
+    },
+    {
+     "quantity": 200.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "masło"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżka",
+     "position": 2,
+     "ingredient": "kakao"
+    },
+    {
+     "quantity": 200.0,
+     "unit": "g",
+     "position": 3,
+     "ingredient": "cukier"
+    },
+    {
+     "quantity": 200.0,
+     "unit": "ml",
+     "position": 4,
+     "ingredient": "mleko"
+    }
+   ]
+  },
+  {
+   "title": "Sernik idealny",
+   "slug": "sernik-idealny",
+   "instructions": "Składniki wyjmujemy wcześniej z lodówki. Dno tortownicy z odpinaną obręczą o średnicy 21-22 cm wyłożyć papierem do pieczenia. Zapnij obręcz wypuszczając papier na zewnątrz. boki tortownicy posmarować masłem. Piekarnik nagrzać do tmp 175 stopni góra-dół. Do misy miksera włożyć ser, cukier i makę. Miksować na średnich obrotach aż masa będzie gładka i jednolita, przez około 2 min dodając po jednym jajku, miksując przez około 30 sek po każdym dodanym jajku. Dodać śmietankę i wanilię i miksować dalej do połączenia składników, przez około pół minuty. masę wlać do przygotowanej formy, wstawić do środkowej części piekarnika i piec przez 15 minut. Następnie zmniejszyć temperaturę do 120 stopni i piec przez kolejne półtorej godziny. Sernik wyjąć z piekarnika i rozprowadzić na nim kwaśną śmietanę wymieszana z cukrem. Wstaw z powrotem do piekarnika na kolejne 15 minut. Gotowy sernik wyjąć na kratkę i ostudzić. przed podaniem udekorować owocami.",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "twaróg sernikowy"
+    },
+    {
+     "quantity": 200.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "cukier"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżka",
+     "position": 2,
+     "ingredient": "mąka ziemniaczana"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 125.0,
+     "unit": "ml",
+     "position": 4,
+     "ingredient": "śmietana 36%"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżeczka",
+     "position": 5,
+     "ingredient": "ekstrakt z wanilii"
+    },
+    {
+     "quantity": 250.0,
+     "unit": "ml",
+     "position": 6,
+     "ingredient": "śmietana 12%"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżka",
+     "position": 7,
+     "ingredient": "cukier"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "opakowanie",
+     "position": 8,
+     "ingredient": "truskawki mrożone"
+    }
+   ]
+  },
+  {
+   "title": "Pasztet wieprzowo-drobiowy",
+   "slug": "pasztet-wieprzowo-drobiowy",
+   "instructions": "Mięsa kroimy na mniejsze kawałki, dodajemy cebule, liście laurowe, grzyby, ziele angielskie obgotować na małym ogniu 30 min. Po tym czasie dodać do garnka z gorącymi mięsami wątróbkę i gotować przez 5 min. Wyłączyć i odstawić do przestygnięcia na noc. Wydobyć całą zawartość garnka i mielimy na oczkach grubych. Dodajemy przyprawy: sól, pieprz i gałkę. Po wymieszaniu mielimy jeszcze dwa razy, na średnim i na końcu małym oczku. Dodajemy jajka, mieszamy. Foremki nacieramy smalcem i napełniamy. Na wierzch kładziemy paski słoniny. Piec w piekarniku z termoobiegiem na 200 stopni przez 60 min. Sprawdzamy upieczenie testem suchej zapałki.",
+   "servings": 4,
+   "source_year": 2017,
+   "source_url": "https://youtu.be/VEyinDnv9WM?si=42CcL9vd1IRpJiTk",
+   "author": "Artur Nowicki",
+   "lines": [
+    {
+     "quantity": 1300.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "golonka"
+    },
+    {
+     "quantity": 500.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "wątroba kurza"
+    },
+    {
+     "quantity": 400.0,
+     "unit": "g",
+     "position": 2,
+     "ingredient": "podgardle"
+    },
+    {
+     "quantity": 300.0,
+     "unit": "g",
+     "position": 3,
+     "ingredient": "karkówka"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 4,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "szt",
+     "position": 5,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 200.0,
+     "unit": "g",
+     "position": 6,
+     "ingredient": "słonina"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 7,
+     "ingredient": "smalec"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "szt",
+     "position": 8,
+     "ingredient": "liście laurowe"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "kulki",
+     "position": 9,
+     "ingredient": "ziele angielskie"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "szt",
+     "position": 10,
+     "ingredient": "grzyby suszone"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżeczka",
+     "position": 11,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżeczka",
+     "position": 12,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "łyżeczka",
+     "position": 13,
+     "ingredient": "gałka muszkatołowa"
+    }
+   ]
+  },
+  {
+   "title": "Sałatka śledziowa",
+   "slug": "salatka-sledziowa",
+   "instructions": "Filety śledziowe moczymy przez ok. 12 godzin w wodzie, co kilka godzin zmieniając wodę. Następnie kroimy w cienkie paski, podobnie jak ugotowane jabłka, obrane jabłka. Cebulę kroimy w b. drobną kostkę. Dodajemy majonez i musztardę, by na końcu doprawić solą i pieprzem do smaku.",
+   "servings": 6,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 500.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "filety śledziowe"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "szt",
+     "position": 1,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "jabłko"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "łyżka",
+     "position": 4,
+     "sub_recipe": "majonez-domowy"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżeczka",
+     "position": 5,
+     "ingredient": "musztarda"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 7,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "paczka",
+     "position": 8,
+     "ingredient": "groszek mrożony"
+    }
+   ]
+  },
+  {
+   "title": "Majonez domowy",
+   "slug": "majonez-domowy",
+   "instructions": "Jajko sparzone i pozostałe składniki wlać i wsypać do cylindrycznego naczynia. Wprowadzić blender ręczny na samo dno i !nie przerywając pracy blendera! unosić powoli końcówkę miksującą z dna do samej góry naczynia, następnie zjedżdzamy do dna, by ponownie wyjechać na samą górę i po raz ostatni zjechać końcówką miksującą na samo dno. po tym kilkukrotnym, NIEPRZERWANYM miksowaniu składników powinniśmy otrzymać jednlity. sztywny i smakowity majonez domowy. Jeśli jest zbyt luźny mozna dodać nieco oleju i jeszcze raz zamieszać dół - góra - dół. Smacznego!",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 0,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 300.0,
+     "unit": "ml",
+     "position": 1,
+     "ingredient": "olej rzepakowy"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 2,
+     "ingredient": "musztarda"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 3,
+     "ingredient": "miód"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 4,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 6,
+     "ingredient": "cytryna"
+    }
+   ]
+  },
+  {
+   "title": "Sałatka jarzynowa",
+   "slug": "salatka-jarzynowa",
+   "instructions": "Surowe warzywa gotujemy w skórkach do miękkości (ok 1h). Jajka gotujemy na twardo. Groszek mrożony jedynie podgotowujemy, szybko dochodzi. Wszystkie warzywa kroimy na drobną kostkę, dodajemy majonez i śmietanę przyprawiamy do smaku solą i pieprzem, Gotowe.",
+   "servings": 24,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "marchewka"
+    },
+    {
+     "quantity": 700.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "pietruszka"
+    },
+    {
+     "quantity": 500.0,
+     "unit": "g",
+     "position": 2,
+     "ingredient": "seler"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "ogórki kiszone"
+    },
+    {
+     "quantity": 5.0,
+     "unit": "szt",
+     "position": 4,
+     "ingredient": "jajko"
+    },
+    {
+     "quantity": 3.0,
+     "unit": "szt",
+     "position": 5,
+     "ingredient": "jabłko"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "paczka",
+     "position": 6,
+     "ingredient": "groszek mrożony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 7,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 8,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "kubek",
+     "position": 9,
+     "ingredient": "śmietana 12%"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 10,
+     "sub_recipe": "majonez-domowy"
+    }
+   ]
+  },
+  {
+   "title": "Szynka domowa peklowana pieczona",
+   "slug": "szynka-domowa-peklowana-pieczona",
+   "instructions": "W przegotowanej wodzie rozpuszczamy sół peklującą i cukier. Proporcje: \"25 g soli peklowej rozpuszczonej w 100 ml wody dostarcza do nastrzyknięcia około 1 kg mięsa. \"Peklowanie metodą zalewową: rozpuścić sól peklową w wodzie (50 g na 1 litr wody). Mięso powinno być całkowicie zanurzone w zalewie przez około 7 dni. Peklowane mięso należy przechowywać w temp. ok. 8 stopni\" (source: https://www.galeo.pl/produkty/opis/sol-peklowa). Po tym czasie wiążemy szyneczkę i do piekarnika na 1.5-2h w temp. ok 130-150 st. W środku mięso powinno osiągnąć temp. 72 st, aby było gotowe.",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "szynka"
+    },
+    {
+     "quantity": 50.0,
+     "unit": "g",
+     "position": 1,
+     "ingredient": "sól peklująca"
+    },
+    {
+     "quantity": 10.0,
+     "unit": "g",
+     "position": 2,
+     "ingredient": "cukier"
+    }
+   ]
+  },
+  {
+   "title": "Indyk faszerowany szpinakiem w plastrach boczku",
+   "slug": "indyk-faszerowany-szpinakiem-w-plastrach-boczku",
+   "instructions": "Posolony szpinak redukujemy na maśle klarowanym. Na końcu dodajemy przeciśnięty przez praskę czosnek. Mięso delikatnie rozbijamy, żeby uformować regularny prostokąt. Z obu stron przyprawiamy. Na mięso nakładamy szpinak pozostawiając 1/3 mięsa pustą (podczas zwijania ta część będzie na końcu i zapobiegnie wydostawaniu się szpinaku na zewnątrz rolady. Zwinięte rolady obkładamy plastrami boczku, a następnie krępujemy sznurkiem wędliniarskim. Wrzucamy do piekarnika na 180 stopni na 90 min i gotowe.",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 3000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "filet z indyka"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "paczka",
+     "position": 1,
+     "ingredient": "szpinak mrożony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 2,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 3,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szczypta",
+     "position": 4,
+     "ingredient": "zioła prowansalskie"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "g",
+     "position": 5,
+     "ingredient": "masło klarowane"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "ząbki",
+     "position": 6,
+     "ingredient": "czosnek"
+    },
+    {
+     "quantity": 12.0,
+     "unit": "plastry",
+     "position": 7,
+     "ingredient": "boczek wędzony"
+    }
+   ]
+  },
+  {
+   "title": "Pieczone ziemniaki, bataty i cukinie w rozmarynie",
+   "slug": "pieczone-ziemniaki-bataty-i-cukinie-w-rozmarynie",
+   "instructions": "Warzywa obieramy, kroimy w ćwiartki lub plasterki, układamy na blasze, przyprawiamy i pieczemy 30 min. w piekarniku z termoobiegiem na 200 st.",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 12.0,
+     "unit": "szt",
+     "position": 0,
+     "ingredient": "ziemniaki"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szt",
+     "position": 1,
+     "ingredient": "bataty"
+    },
+    {
+     "quantity": 4.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "cukinia"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "papryka"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "doniczka",
+     "position": 4,
+     "ingredient": "rozmaryn"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "pieprz mielony"
+    }
+   ]
+  },
+  {
+   "title": "Mizeria",
+   "slug": "mizeria",
+   "instructions": "Ogórki i cebulę obrać i pokroić w cienkie plasterki. miód zmieszać z sokiem z cytryny i śmietaną przyprawić solą i pieprzem. pomieszać i podać",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 3.0,
+     "unit": "szt",
+     "position": 0,
+     "ingredient": "ogórki długie"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 1,
+     "ingredient": "cebula"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "kubek",
+     "position": 2,
+     "ingredient": "śmietana 12%"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 3,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 4,
+     "ingredient": "pieprz mielony"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 5,
+     "ingredient": "cytryna"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 6,
+     "ingredient": "miód"
+    }
+   ]
+  },
+  {
+   "title": "Sałata włoska w dressingu",
+   "slug": "salata-wloska-w-dressingu",
+   "instructions": "Miód, cytrynę musztardę pomieszać w shakerze z oliwą, solą i pieprzem. polać liście i przemieszać",
+   "servings": 8,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 1.0,
+     "unit": "paczka",
+     "position": 0,
+     "ingredient": "mix sałat"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 1,
+     "ingredient": "miód"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szt",
+     "position": 2,
+     "ingredient": "cytryna"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 3,
+     "ingredient": "musztarda"
+    },
+    {
+     "quantity": 100.0,
+     "unit": "ml",
+     "position": 4,
+     "ingredient": "oliwa z oliwek"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "sól"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 6,
+     "ingredient": "pieprz mielony"
+    }
+   ]
+  },
+  {
+   "title": "Ćwikła na bazie kiszonych buraków",
+   "slug": "cwikla-na-bazie-kiszonych-burakow",
+   "instructions": "Buraki zetrzeć na najdrobniejszym oczku, pomieszać z dodatkami, serwować",
+   "servings": 12,
+   "source_year": 2023,
+   "lines": [
+    {
+     "quantity": 1000.0,
+     "unit": "g",
+     "position": 0,
+     "ingredient": "buraki kiszone"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżeczka",
+     "position": 1,
+     "ingredient": "musztarda"
+    },
+    {
+     "quantity": 2.0,
+     "unit": "łyżeczka",
+     "position": 2,
+     "ingredient": "chrzan tarty"
+    },
+    {
+     "quantity": 0.5,
+     "unit": "szt",
+     "position": 3,
+     "ingredient": "cytryna"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "łyżka",
+     "position": 4,
+     "ingredient": "miód"
+    },
+    {
+     "quantity": 1.0,
+     "unit": "szczypta",
+     "position": 5,
+     "ingredient": "sól"
+    }
+   ]
+  }
+ ],
+ "ingredients": [
+  {
+   "name": "bataty",
+   "section": "warzywa"
+  },
+  {
+   "name": "bezglutenowy cukier cynamonowy",
+   "section": "wypieki"
+  },
+  {
+   "name": "boczek wędzony",
+   "section": "wędliny"
+  },
+  {
+   "name": "buraki",
+   "section": "warzywa"
+  },
+  {
+   "name": "buraki kiszone",
+   "section": "kiszonki"
+  },
+  {
+   "name": "buraki ćwikłowe",
+   "section": "warzywa"
+  },
+  {
+   "name": "cebula",
+   "section": "warzywa"
+  },
+  {
+   "name": "chrzan tarty",
+   "section": "przetwory"
+  },
+  {
+   "name": "cukier",
+   "section": "wypieki"
+  },
+  {
+   "name": "cukier puder",
+   "section": "wypieki"
+  },
+  {
+   "name": "cukinia",
+   "section": "warzywa"
+  },
+  {
+   "name": "cytryna",
+   "section": "owoce"
+  },
+  {
+   "name": "czosnek",
+   "section": "warzywa"
+  },
+  {
+   "name": "czosnek niedźwiedzi",
+   "section": "przyprawy"
+  },
+  {
+   "name": "dżem truskawkowy",
+   "section": "przetwory"
+  },
+  {
+   "name": "ekstrakt z wanilii",
+   "section": "wypieki"
+  },
+  {
+   "name": "filet z indyka",
+   "section": "mięso"
+  },
+  {
+   "name": "filet z łososia",
+   "section": "ryby"
+  },
+  {
+   "name": "filety rybne",
+   "section": "ryby"
+  },
+  {
+   "name": "filety śledziowe",
+   "section": "ryby"
+  },
+  {
+   "name": "gałka muszkatołowa",
+   "section": "przyprawy"
+  },
+  {
+   "name": "golonka",
+   "section": "mięso"
+  },
+  {
+   "name": "groch drobniutki perłowy",
+   "section": "warzywa"
+  },
+  {
+   "name": "groszek mrożony",
+   "section": "mrożonki"
+  },
+  {
+   "name": "grzyby suszone",
+   "section": "warzywa"
+  },
+  {
+   "name": "jabłko",
+   "section": "owoce"
+  },
+  {
+   "name": "jajko",
+   "section": "jajka"
+  },
+  {
+   "name": "kakao",
+   "section": "wypieki"
+  },
+  {
+   "name": "kapusta kiszona",
+   "section": "kiszonki"
+  },
+  {
+   "name": "karkówka",
+   "section": "mięso"
+  },
+  {
+   "name": "kasza jaglana",
+   "section": "zboża"
+  },
+  {
+   "name": "kminek",
+   "section": "przyprawy"
+  },
+  {
+   "name": "kurkuma",
+   "section": "przyprawy"
+  },
+  {
+   "name": "liście laurowe",
+   "section": "przyprawy"
+  },
+  {
+   "name": "lubczyk",
+   "section": "przyprawy"
+  },
+  {
+   "name": "majeranek",
+   "section": "przyprawy"
+  },
+  {
+   "name": "marchewka",
+   "section": "warzywa"
+  },
+  {
+   "name": "masło",
+   "section": "tłuszcze"
+  },
+  {
+   "name": "masło klarowane",
+   "section": "tłuszcze"
+  },
+  {
+   "name": "mix sałat",
+   "section": "warzywa"
+  },
+  {
+   "name": "miód",
+   "section": "wypieki"
+  },
+  {
+   "name": "mleko",
+   "section": "nabiał"
+  },
+  {
+   "name": "mleko pełne w proszku",
+   "section": "nabiał"
+  },
+  {
+   "name": "musztarda",
+   "section": "przetwory"
+  },
+  {
+   "name": "mąka gryczana",
+   "section": "wypieki"
+  },
+  {
+   "name": "mąka kukurydziana",
+   "section": "wypieki"
+  },
+  {
+   "name": "mąka ryżowa",
+   "section": "wypieki"
+  },
+  {
+   "name": "mąka ziemniaczana",
+   "section": "wypieki"
+  },
+  {
+   "name": "natka pietruszki",
+   "section": "warzywa"
+  },
+  {
+   "name": "ogórki długie",
+   "section": "warzywa"
+  },
+  {
+   "name": "ogórki kiszone",
+   "section": "kiszonki"
+  },
+  {
+   "name": "olej rzepakowy",
+   "section": "tłuszcze"
+  },
+  {
+   "name": "oliwa z oliwek",
+   "section": "tłuszcze"
+  },
+  {
+   "name": "papryka",
+   "section": "przyprawy"
+  },
+  {
+   "name": "pełnoziarnista mąka gryczana",
+   "section": "wypieki"
+  },
+  {
+   "name": "pieprz mielony",
+   "section": "przyprawy"
+  },
+  {
+   "name": "pieprz ziarnisty",
+   "section": "przyprawy"
+  },
+  {
+   "name": "pietruszka",
+   "section": "warzywa"
+  },
+  {
+   "name": "podgardle",
+   "section": "mięso"
+  },
+  {
+   "name": "przyprawa do pierników",
+   "section": "przyprawy"
+  },
+  {
+   "name": "pęczek koperku",
+   "section": "warzywa"
+  },
+  {
+   "name": "pęczek pietruszki",
+   "section": "warzywa"
+  },
+  {
+   "name": "płatki migdałowe",
+   "section": "wypieki"
+  },
+  {
+   "name": "rozmaryn",
+   "section": "przyprawy"
+  },
+  {
+   "name": "seler",
+   "section": "warzywa"
+  },
+  {
+   "name": "smalec",
+   "section": "tłuszcze"
+  },
+  {
+   "name": "soda oczyszczona",
+   "section": "wypieki"
+  },
+  {
+   "name": "szpinak mrożony",
+   "section": "mrożonki"
+  },
+  {
+   "name": "szynka",
+   "section": "mięso"
+  },
+  {
+   "name": "sól",
+   "section": "przyprawy"
+  },
+  {
+   "name": "sól peklująca",
+   "section": "przyprawy"
+  },
+  {
+   "name": "słonina",
+   "section": "tłuszcze"
+  },
+  {
+   "name": "truskawki mrożone",
+   "section": "mrożonki"
+  },
+  {
+   "name": "twaróg sernikowy",
+   "section": "nabiał"
+  },
+  {
+   "name": "tymianek",
+   "section": "przyprawy"
+  },
+  {
+   "name": "woda",
+   "section": null
+  },
+  {
+   "name": "woda letnia przegotowana",
+   "section": null
+  },
+  {
+   "name": "woda z kiszonych ogórków",
+   "section": "kiszonki"
+  },
+  {
+   "name": "wątroba kurza",
+   "section": "mięso"
+  },
+  {
+   "name": "ziele angielskie",
+   "section": "przyprawy"
+  },
+  {
+   "name": "ziele angielskie mielone",
+   "section": "przyprawy"
+  },
+  {
+   "name": "ziemniaki",
+   "section": "warzywa"
+  },
+  {
+   "name": "zioła prowansalskie",
+   "section": "przyprawy"
+  },
+  {
+   "name": "śliwki suszone",
+   "section": "owoce"
+  },
+  {
+   "name": "śmietana 12%",
+   "section": "nabiał"
+  },
+  {
+   "name": "śmietana 18%",
+   "section": "nabiał"
+  },
+  {
+   "name": "śmietana 36%",
+   "section": "nabiał"
+  }
+ ]
+}
