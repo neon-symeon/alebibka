@@ -1,0 +1,52 @@
+#!/bin/sh
+# Deploy hook for the bare repo ~/repo/git/priv/alebibka on MyDevil (s94).
+# Runs after every push; deploys only when main was pushed and the tests pass.
+# Install: scp deploy/post-receive mydev:repo/git/priv/alebibka/hooks/post-receive
+
+export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+export TMPDIR=/tmp
+export UV_CACHE_DIR="$HOME/.uv-cache"
+export CARGO_TARGET_DIR="$HOME/.cargo-target"
+export CARGO_BUILD_JOBS=1
+export RAYON_NUM_THREADS=1
+export UV_CONCURRENT_BUILDS=1
+export UV_CONCURRENT_INSTALLS=1
+export UV_LINK_MODE=copy
+unset GIT_DIR
+
+REPO="$HOME/repo/git/priv/alebibka"
+APP="$HOME/domains/alebibka.pl/app"
+LOGS="$HOME/domains/alebibka.pl/logs"
+PORT=12001
+
+deploy_main=no
+while read -r old new ref; do
+    [ "$ref" = "refs/heads/main" ] && deploy_main=yes
+done
+if [ "$deploy_main" != yes ]; then
+    echo "deploy: main not pushed, nothing to do"
+    exit 0
+fi
+
+WORK_DIR=$(mktemp -d)
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+echo "deploy: tests in $WORK_DIR"
+git clone -q -b main "$REPO" "$WORK_DIR" || exit 1
+cd "$WORK_DIR" || exit 1
+uv sync --frozen --no-default-groups || exit 1
+if ! uv run --no-sync pytest -q; then
+    echo "deploy: tests failed, production unchanged"
+    exit 1
+fi
+
+echo "deploy: copying to $APP"
+mkdir -p "$APP" "$LOGS"
+rsync -a --delete --exclude='.git' --exclude='.env' --exclude='.venv' "$WORK_DIR/" "$APP/"
+cd "$APP" && uv sync --frozen --no-default-groups || exit 1
+
+echo "deploy: restarting uvicorn on port $PORT"
+sockstat -4 -l -p "$PORT" | awk 'NR>1 {print $3}' | xargs kill -9 2>/dev/null || true
+nohup "$APP/start.sh" > "$LOGS/start.log" 2>&1 &
+
+echo "deploy: done"
