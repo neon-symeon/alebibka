@@ -14,3 +14,22 @@ dependencies = [
     "sqlmodel>=0.0.51",
     "uvicorn>=0.58.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+# 88 is also ruff's default; written down so the limit does not depend on it.
+# No lint.select: ruff 0.17's default rule set (about 400 rules, B, UP, SIM, RUF
+# among them) is already wider than a hand-picked list.
+line-length = 88
+
+[tool.pyright]
+include = ["app", "tests", "alembic"]
+pythonVersion = "3.13"
+venvPath = "."
+venv = ".venv"
