@@ -1,0 +1,14 @@
+# .env
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# frontend
+node_modules/
+
+# project vault(working docs)
+contextAleBibka/
+CLAUDE.md
