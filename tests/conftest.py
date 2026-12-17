@@ -21,12 +21,30 @@ from sqlmodel.pool import StaticPool
 
 import app.models  # registers every table in SQLModel.metadata
 from app import app
-from app.db import get_session
+from app.db import POLISH_COLLATION, get_session
 from app.models import User
 
 
 def _lower(value: str | None) -> str | None:
     return None if value is None else value.lower()
+
+
+POLISH_ALPHABET = "aąbcćdeęfghijklłmnńoóprsśtuvwxyzźż"
+
+
+def _polish_key(text: str) -> tuple[list[int], str]:
+    """Letters by their place in the Polish alphabet, case only breaks ties."""
+    letters = [
+        POLISH_ALPHABET.index(char) if char in POLISH_ALPHABET else 100 + ord(char)
+        for char in text.lower()
+    ]
+    return letters, text
+
+
+def _polish_collation(left: str, right: str) -> int:
+    return (_polish_key(left) > _polish_key(right)) - (
+        _polish_key(left) < _polish_key(right)
+    )
 
 
 @pytest.fixture
@@ -44,6 +62,9 @@ def engine() -> Iterator[Engine]:
         # server, en_US.UTF-8 locally). A plain "C" ctype would lower ASCII only.
         # Deterministic, so indexes may use it.
         dbapi_connection.create_function("lower", 1, _lower, deterministic=True)
+        # PostgreSQL sorts Polish text with the ICU collation pl-PL-x-icu; SQLite has
+        # no ICU, so the same name gets a Python stand-in with the Polish alphabet.
+        dbapi_connection.create_collation(POLISH_COLLATION, _polish_collation)
 
     SQLModel.metadata.create_all(engine)
     yield engine
