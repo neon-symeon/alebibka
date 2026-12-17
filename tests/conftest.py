@@ -2,11 +2,61 @@ from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import Engine, event
+from sqlmodel import Session, SQLModel, create_engine
+from sqlmodel.pool import StaticPool
 
+import app.models  # registers every table in SQLModel.metadata
 from app import app
+from app.db import get_session
+from app.models import User
 
 
-@pytest.fixture(name="client")
-def client_fixture() -> Iterator[TestClient]:
+def _lower(value: str | None) -> str | None:
+    return None if value is None else value.lower()
+
+
+@pytest.fixture
+def engine() -> Iterator[Engine]:
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+
+    @event.listens_for(engine, "connect")
+    def behave_like_postgresql(dbapi_connection, _record) -> None:
+        # SQLite ignores foreign keys unless asked; PostgreSQL always enforces them.
+        dbapi_connection.execute("PRAGMA foreign_keys=ON")
+        # SQLite's lower() changes ASCII letters only ("Ż" stays); Python's str.lower
+        # handles every letter, as PostgreSQL does with a UTF-8 ctype (C.UTF-8 on the
+        # server, en_US.UTF-8 locally). A plain "C" ctype would lower ASCII only.
+        # Deterministic, so indexes may use it.
+        dbapi_connection.create_function("lower", 1, _lower, deterministic=True)
+
+    SQLModel.metadata.create_all(engine)
+    yield engine
+    engine.dispose()
+
+
+@pytest.fixture
+def session(engine: Engine) -> Iterator[Session]:
+    with Session(engine) as session:
+        yield session
+
+
+@pytest.fixture
+def client(session: Session) -> Iterator[TestClient]:
+    app.dependency_overrides[get_session] = lambda: session
     with TestClient(app) as client:
         yield client
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def user(session: Session) -> User:
+    user = User(
+        email="szymon@example.com", name="Szymon", google_sub="google-sub-szymon"
+    )
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return user
