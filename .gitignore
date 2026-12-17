@@ -12,3 +12,4 @@ node_modules/
 # project vault(working docs)
 contextAleBibka/
 CLAUDE.md
+.claude/
