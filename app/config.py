@@ -17,7 +17,9 @@ class Settings(BaseSettings):
         url = urlparse(str(self.database_url))
         if not url.password:
             return url.geturl()
-        return url._replace(netloc=url.netloc.replace(f":{url.password}@", ":*****@")).geturl()
+        return url._replace(
+            netloc=url.netloc.replace(f":{url.password}@", ":*****@")
+        ).geturl()
 
 
 @lru_cache
