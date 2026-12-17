@@ -2,7 +2,8 @@ from typing import TYPE_CHECKING
 
 from sqlmodel import Field, Relationship, SQLModel
 
-from .types import OptionalText, StrippedStr
+from .shop_section import ShopSection
+from .types import StrippedStr
 
 if TYPE_CHECKING:
     from .links import RecipeIngredient
@@ -10,7 +11,10 @@ if TYPE_CHECKING:
 
 class IngredientBase(SQLModel):
     name: StrippedStr = Field(min_length=1, max_length=255, unique=True)
-    category: OptionalText = Field(default=None, max_length=50)  # shop aisle: "warzywa"
+    # None: not assigned yet; indexed for RESTRICT when a section is deleted
+    section_id: int | None = Field(
+        default=None, foreign_key="shop_sections.id", index=True, ondelete="RESTRICT"
+    )
 
 
 class Ingredient(IngredientBase, table=True):
@@ -19,4 +23,5 @@ class Ingredient(IngredientBase, table=True):
     __tablename__ = "ingredients"  # pyright: ignore[reportAssignmentType]
 
     id: int | None = Field(default=None, primary_key=True)
+    section: ShopSection | None = Relationship()
     recipe_links: list["RecipeIngredient"] = Relationship(back_populates="ingredient")

@@ -4,9 +4,9 @@ import pytest
 from pydantic import ValidationError
 from sqlmodel import SQLModel
 
-from app.models import Ingredient, Occasion, Recipe, RecipeIngredient, Tag
+from app.models import Occasion, Recipe, RecipeIngredient, Tag
 
-from .helpers import INGREDIENT, LINE, OCCASION, RECIPE, TAG
+from .helpers import LINE, OCCASION, RECIPE, TAG
 
 # --- OptionalText ---
 
@@ -22,7 +22,6 @@ from .helpers import INGREDIENT, LINE, OCCASION, RECIPE, TAG
         (Recipe, "source_url", RECIPE),
         (RecipeIngredient, "unit", LINE),
         (RecipeIngredient, "note", LINE),
-        (Ingredient, "category", INGREDIENT),
     ],
 )
 @pytest.mark.parametrize("typed", [None, "", "   "], ids=["none", "empty", "spaces"])

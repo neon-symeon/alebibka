@@ -3,7 +3,15 @@ import datetime as dt
 import pytest
 from sqlmodel import Session
 
-from app.models import Ingredient, Recipe, RecipeIngredient, Tag, User, clock
+from app.models import (
+    Ingredient,
+    Recipe,
+    RecipeIngredient,
+    ShopSection,
+    Tag,
+    User,
+    clock,
+)
 
 from .helpers import FrozenClock, saved_id
 
@@ -23,17 +31,26 @@ def frozen_clock(monkeypatch: pytest.MonkeyPatch) -> FrozenClock:
 
 
 @pytest.fixture
-def buraki(session: Session) -> Ingredient:
+def warzywa(session: Session) -> ShopSection:
+    """A shop aisle shared by every vegetable on the shopping list."""
+    warzywa = ShopSection(name="warzywa")
+    session.add(warzywa)
+    session.commit()
+    return warzywa
+
+
+@pytest.fixture
+def buraki(session: Session, warzywa: ShopSection) -> Ingredient:
     """A product on the shop shelf, shared by every recipe that uses beets."""
-    buraki = Ingredient(name="buraki ćwikłowe", category="warzywa")
+    buraki = Ingredient(name="buraki ćwikłowe", section=warzywa)
     session.add(buraki)
     session.commit()
     return buraki
 
 
 @pytest.fixture
-def czosnek(session: Session) -> Ingredient:
-    czosnek = Ingredient(name="czosnek", category="warzywa")
+def czosnek(session: Session, warzywa: ShopSection) -> Ingredient:
+    czosnek = Ingredient(name="czosnek", section=warzywa)
     session.add(czosnek)
     session.commit()
     return czosnek

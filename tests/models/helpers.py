@@ -7,7 +7,7 @@ from app.models import User
 # Required fields for building a model with model_validate; tests add their own field.
 RECIPE = {"title": "Barszcz", "slug": "barszcz", "user_id": 1}
 LINE = {"recipe_id": 1, "ingredient_id": 1}
-INGREDIENT = {"name": "buraki"}
+SHOP_SECTION = {"name": "warzywa"}
 OCCASION = {"name": "Wigilia", "slug": "wigilia"}
 TAG = {"name": "bezGlutenu"}
 USER = {"email": "ola@example.com", "name": "Ola", "google_sub": "1"}
