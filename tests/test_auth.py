@@ -1,0 +1,101 @@
+"""Google sign-in without Google: the token exchange is replaced by a fake."""
+
+import httpx2
+import pytest
+from authlib.integrations.starlette_client import OAuthError
+from fastapi.testclient import TestClient
+from sqlmodel import Session, select
+
+from app.auth import oauth
+from app.models import User
+
+OLA = {"sub": "google-sub-ola", "email": "ola@example.com", "name": "Ola"}
+ADMIN = {"sub": "google-sub-admin", "email": "Admin@example.com", "name": "Admin"}
+
+
+def sign_in(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, userinfo: dict
+) -> httpx2.Response:
+    """Come back from Google as this person; follows the redirect to /me."""
+
+    async def google_says(request) -> dict:
+        return {"userinfo": userinfo}
+
+    monkeypatch.setattr(oauth.google, "authorize_access_token", google_says)
+    return client.get("/api/auth/callback?code=x&state=y")
+
+
+def test_me_without_signing_in_is_401(client: TestClient) -> None:
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_first_sign_in_creates_the_account(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, session: Session
+) -> None:
+    response = sign_in(client, monkeypatch, OLA)
+
+    assert response.status_code == 200
+    assert response.json()["email"] == "ola@example.com"
+    assert response.json()["is_admin"] is False
+    saved = session.exec(select(User)).one()
+    assert saved.google_sub == "google-sub-ola"
+
+
+def test_me_does_not_show_google_sub(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    response = sign_in(client, monkeypatch, OLA)
+
+    assert set(response.json()) == {"id", "email", "name", "is_admin"}
+
+
+def test_admin_email_gets_is_admin_regardless_of_case(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # ADMIN_EMAILS in conftest is ["admin@example.com"]
+    response = sign_in(client, monkeypatch, ADMIN)
+
+    assert response.json()["is_admin"] is True
+
+
+def test_second_sign_in_finds_the_same_account(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, session: Session
+) -> None:
+    first = sign_in(client, monkeypatch, OLA)
+    second = sign_in(client, monkeypatch, {**OLA, "email": "ola.nowy@example.com"})
+
+    assert second.json()["id"] == first.json()["id"]
+    assert len(session.exec(select(User)).all()) == 1
+
+
+def test_failed_google_sign_in_is_401(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def google_refuses(request) -> dict:
+        raise OAuthError(error="access_denied")
+
+    monkeypatch.setattr(oauth.google, "authorize_access_token", google_refuses)
+    response = client.get("/api/auth/callback?error=access_denied")
+
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Google sign-in failed: access_denied"}
+
+
+def test_logout_ends_the_session(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sign_in(client, monkeypatch, OLA)
+
+    assert client.post("/api/auth/logout").status_code == 204
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_inactive_user_is_signed_out(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, session: Session
+) -> None:
+    sign_in(client, monkeypatch, OLA)
+    ola = session.exec(select(User)).one()
+    ola.is_active = False
+    session.commit()
+
+    assert client.get("/api/auth/me").status_code == 401

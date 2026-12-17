@@ -1,13 +1,24 @@
 from functools import lru_cache
 from urllib.parse import urlparse
 
-from pydantic import PostgresDsn
+from pydantic import PostgresDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     app_name: str = "aleBibka"
     database_url: PostgresDsn
+
+    google_client_id: str
+    google_client_secret: SecretStr  # SecretStr hides the value in repr and logs
+
+    # signs the session cookie; the cookie is readable, only tamper-proof
+    session_secret: SecretStr
+    # cookie sent over HTTPS only; set SESSION_HTTPS_ONLY=false for http://localhost
+    session_https_only: bool = True
+
+    # accounts that get is_admin on first sign-in; in .env a JSON list: ["a@b.pl"]
+    admin_emails: list[str] = []
 
     model_config = SettingsConfigDict(env_file=".env")
 

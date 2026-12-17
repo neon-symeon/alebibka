@@ -1,4 +1,17 @@
+import os
 from collections.abc import Iterator
+
+# Settings for tests, set before the app is imported: the server hook runs the tests
+# in a fresh clone without .env, and real keys must never reach a test anyway.
+# Environment variables win over .env, so local runs use these values too.
+os.environ.update(
+    DATABASE_URL="postgresql+psycopg://test:test@localhost/test",
+    GOOGLE_CLIENT_ID="test-client-id",
+    GOOGLE_CLIENT_SECRET="test-client-secret",
+    SESSION_SECRET="test-session-secret",
+    SESSION_HTTPS_ONLY="false",
+    ADMIN_EMAILS='["admin@example.com"]',
+)
 
 import pytest
 from fastapi.testclient import TestClient

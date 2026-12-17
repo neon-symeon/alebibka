@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from starlette.middleware.sessions import SessionMiddleware
 
-from .api import health
+from .api import auth, health
+from .config import get_settings
 
 app = FastAPI(
     title="aleBibka",
@@ -9,4 +11,12 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 
+# request.session: a signed cookie holding user_id and Authlib's sign-in state
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=get_settings().session_secret.get_secret_value(),
+    https_only=get_settings().session_https_only,
+)
+
 app.include_router(health.router, prefix="/api")
+app.include_router(auth.router, prefix="/api")
