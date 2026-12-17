@@ -45,6 +45,9 @@ mkdir -p "$APP" "$LOGS"
 rsync -a --delete --exclude='.git' --exclude='.env' --exclude='.venv' --exclude='.pytest_cache' "$WORK_DIR/" "$APP/"
 cd "$APP" && uv sync --frozen --no-default-groups || exit 1
 
+echo "deploy: database migrations"
+.venv/bin/alembic upgrade head || exit 1
+
 echo "deploy: restarting uvicorn on port $PORT"
 sockstat -4 -l -p "$PORT" | awk 'NR>1 {print $3}' | xargs kill -9 2>/dev/null || true
 # Close every inherited descriptor: an open pipe from git keeps the push waiting.
