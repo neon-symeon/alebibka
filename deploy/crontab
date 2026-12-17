@@ -1,0 +1,10 @@
+# Crontab for the MyDevil account neon-symeon (s94).
+# Replaces the whole crontab: crontab ~/domains/alebibka.pl/app/deploy/crontab
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# alebibka.pl: start uvicorn after a server reboot
+@reboot nohup /home/neon-symeon/domains/alebibka.pl/app/start.sh >> /home/neon-symeon/domains/alebibka.pl/logs/start.log 2>&1 &
+
+# alebibka.pl: watchdog every 5 minutes (:01, :06, ...), starts uvicorn when nothing listens on 12001
+1-59/5 * * * * sockstat -4 -l -p 12001 | grep -q 12001 || nohup /home/neon-symeon/domains/alebibka.pl/app/start.sh >> /home/neon-symeon/domains/alebibka.pl/logs/start.log 2>&1 &
