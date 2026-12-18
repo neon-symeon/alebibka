@@ -1,6 +1,7 @@
-from sqlalchemy import Index, column, func
+from sqlalchemy import Index, collate, column, func
 from sqlmodel import Field, SQLModel
 
+from ..db import POLISH_COLLATION
 from .types import StrippedStr
 
 
@@ -17,7 +18,12 @@ class ShopSection(ShopSectionBase, table=True):
 
     __tablename__ = "shop_sections"  # pyright: ignore[reportAssignmentType]
     __table_args__ = (
-        Index("uq_shop_sections_name_lower", func.lower(column("name")), unique=True),
+        # lower() by the ICU collation, as for tags
+        Index(
+            "uq_shop_sections_name_lower",
+            func.lower(collate(column("name"), POLISH_COLLATION)),
+            unique=True,
+        ),
     )
 
     id: int | None = Field(default=None, primary_key=True)

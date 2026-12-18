@@ -1,9 +1,11 @@
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Query, status
+from pydantic import BeforeValidator
 
 from ..db import SessionDependency
 from ..models import Recipe
+from ..models.types import to_nfc
 from ..schemas import ErrorDetail, RecipePublic, RecipePublicWithIngredients
 from ..services import read_recipe, read_recipes
 
@@ -21,10 +23,26 @@ def get_recipes(
         str | None,
         Query(description="Occasion slug, e.g. wigilia", examples=["wigilia"]),
     ] = None,
+    # NFC as in the database: a name in NFD would match nothing
+    tag: Annotated[
+        str | None,
+        BeforeValidator(to_nfc),
+        Query(description="Tag name, e.g. bezGlutenu", examples=["bezGlutenu"]),
+    ] = None,
+    ingredient: Annotated[
+        str | None,
+        BeforeValidator(to_nfc),
+        Query(
+            description=(
+                "Ingredient name, letter case and spaces ignored, e.g. buraki ćwikłowe"
+            ),
+            examples=["buraki ćwikłowe"],
+        ),
+    ] = None,
 ) -> list[Recipe]:
-    """Recipes sorted by title: ?occasion=wigilia shows only those for Wigilia."""
+    """Recipes sorted by title; filters combine, e.g. ?occasion=wigilia&tag=bezGlutenu."""
 
-    return read_recipes(session, occasion)
+    return read_recipes(session, occasion=occasion, tag=tag, ingredient=ingredient)
 
 
 @router.get(

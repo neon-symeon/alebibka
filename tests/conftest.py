@@ -1,5 +1,4 @@
-"""Fixtures for every test: a PostgreSQL test database and a session rolled back after
-each test.
+"""Fixtures for every test: a PostgreSQL database and a session rolled back after it.
 
 The test database address and the fake keys are set earlier, in tests/environment.py,
 which pytest loads before this file (see [tool.pytest.ini_options] in pyproject.toml).

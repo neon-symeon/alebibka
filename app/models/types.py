@@ -6,7 +6,27 @@ from typing import Annotated, Any
 
 from pydantic import BeforeValidator, StringConstraints
 
-StrippedStr = Annotated[str, StringConstraints(strip_whitespace=True)]
+
+def to_nfc(value: Any) -> Any:
+    """Compose letters and their accents into one character (Unicode NFC).
+
+    Text from macOS or a PDF may write "ą" as "a" plus a separate ogonek (NFD); the
+    database compares the two forms as different text, so a second "buraki ćwikłowe"
+    would pass the unique check. Every text type normalizes first, at the edge.
+    """
+    if not isinstance(value, str):
+        return value
+    return unicodedata.normalize("NFC", value)
+
+
+# Pydantic runs BeforeValidators from the last one declared to the first, so to_nfc
+# goes last in every type that uses it and every other step sees composed text.
+
+# After StringConstraints, not before: there it would make Field(min_length=1) check
+# the text before strip_whitespace, and "  " would pass as "" (checked 2026-12-18).
+StrippedStr = Annotated[
+    str, StringConstraints(strip_whitespace=True), BeforeValidator(to_nfc)
+]
 
 
 def to_camel_case(value: Any) -> Any:
@@ -26,10 +46,12 @@ def to_camel_case(value: Any) -> Any:
 
 
 # A lowercase letter first, then letters and digits; \p{..} are Unicode classes,
-# so Polish letters pass ("żurek", "przekąskiNaMecz").
+# so Polish letters pass ("żurek", "przekąskiNaMecz"). An ogonek in NFD is a separate
+# mark, not a letter, and would fail the pattern without to_nfc.
 CamelCaseStr = Annotated[
     str,
     BeforeValidator(to_camel_case),
+    BeforeValidator(to_nfc),
     StringConstraints(pattern=r"^\p{Ll}[\p{L}\p{N}]*$"),
 ]
 
@@ -59,6 +81,7 @@ def slugify(value: Any) -> Any:
 
 
 # Lowercase ASCII words joined by single "-": safe in a URL, readable in Google.
+# No to_nfc here: NFKD in slugify splits accents off either form.
 SlugStr = Annotated[
     str,
     BeforeValidator(slugify),
@@ -74,4 +97,6 @@ def blank_to_none(value: Any) -> Any:
 
 
 # Optional text: None is the one way to say "not given"; "" and "  " become None.
-OptionalText = Annotated[str | None, BeforeValidator(blank_to_none)]
+OptionalText = Annotated[
+    str | None, BeforeValidator(blank_to_none), BeforeValidator(to_nfc)
+]

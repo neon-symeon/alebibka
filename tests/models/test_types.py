@@ -1,10 +1,12 @@
 """Text types from app.models.types, checked on the models that use them."""
 
+import unicodedata
+
 import pytest
 from pydantic import ValidationError
 from sqlmodel import SQLModel
 
-from app.models import Occasion, Recipe, RecipeIngredient, Tag
+from app.models import Ingredient, Occasion, Recipe, RecipeIngredient, Tag
 
 from .helpers import LINE, OCCASION, RECIPE, TAG
 
@@ -124,3 +126,28 @@ def test_max_length_counts_the_converted_text(
 
     with pytest.raises(ValidationError):
         model.model_validate({**required, field: "a" * (limit + 1)})
+
+
+# --- NFC ---
+# NFD is built with unicodedata, not pasted: an editor may turn pasted text into NFC
+# without a trace, and the test would compare NFC with NFC.
+
+
+@pytest.mark.parametrize(
+    ("model", "required", "field", "typed"),
+    [
+        (Ingredient, {}, "name", "buraki ćwikłowe"),
+        (RecipeIngredient, LINE, "note", "do smaku, żółć"),
+        (Tag, {}, "name", "przekąski"),
+    ],
+    ids=["stripped", "optional-text", "camel-case"],
+)
+def test_text_in_nfd_is_saved_in_nfc(
+    model: type[SQLModel], required: dict, field: str, typed: str
+) -> None:
+    nfd = unicodedata.normalize("NFD", typed)
+    assert nfd != typed  # the case really is NFD
+
+    saved = getattr(model.model_validate({**required, field: nfd}), field)
+
+    assert saved == unicodedata.normalize("NFC", typed)

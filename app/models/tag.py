@@ -1,6 +1,7 @@
-from sqlalchemy import Index, column, func
+from sqlalchemy import Index, collate, column, func
 from sqlmodel import Field, SQLModel
 
+from ..db import POLISH_COLLATION
 from .types import CamelCaseStr
 
 
@@ -17,7 +18,12 @@ class Tag(TagBase, table=True):
 
     __tablename__ = "tags"  # pyright: ignore[reportAssignmentType]
     __table_args__ = (
-        Index("uq_tags_name_lower", func.lower(column("name")), unique=True),
+        # lower() by the ICU collation: under collation "C" it leaves "Ś" as it is
+        Index(
+            "uq_tags_name_lower",
+            func.lower(collate(column("name"), POLISH_COLLATION)),
+            unique=True,
+        ),
     )
 
     id: int | None = Field(default=None, primary_key=True)

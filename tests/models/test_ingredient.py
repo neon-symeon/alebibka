@@ -5,10 +5,26 @@ from sqlmodel import Session
 from app.models import Ingredient, Recipe
 
 
-def test_ingredient_names_are_unique(session: Session, buraki: Ingredient) -> None:
-    session.add(Ingredient(name=buraki.name))
+@pytest.mark.parametrize(
+    "second",
+    [
+        "buraki ćwikłowe",
+        "Buraki Ćwikłowe",
+        "burakićwikłowe",
+        "buraki\u00a0ćwikłowe",
+    ],
+    ids=["same", "polish-case", "no-space", "no-break-space"],
+)
+def test_ingredient_names_are_unique_regardless_of_case_and_spaces(
+    session: Session, buraki: Ingredient, second: str
+) -> None:
+    """A name the ?ingredient= filter treats as buraki cannot be a second product.
 
-    with pytest.raises(IntegrityError, match="ingredients_name_key"):
+    The unique index and the filter use one expression, squeezed().
+    """
+    session.add(Ingredient(name=second))
+
+    with pytest.raises(IntegrityError, match="uq_ingredients_name_squeezed"):
         session.commit()
 
 

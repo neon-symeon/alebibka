@@ -1,5 +1,4 @@
-"""GET /api/v1/recipes/{slug}: one recipe with its ingredient lines, tags and
-occasions."""
+"""GET /api/v1/recipes/{slug}: one recipe with its lines, tags and occasions."""
 
 from unittest.mock import ANY
 
