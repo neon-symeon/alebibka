@@ -9,7 +9,7 @@ from .recipe import (
     SubRecipePublic,
 )
 from .shop_section import ShopSectionCreate, ShopSectionPublic, ShopSectionUpdate
-from .tag import TagPublic
+from .tag import TagConflict, TagCreate, TagPublic, TagUpdate
 from .user import UserPublic
 
 __all__ = [
@@ -26,6 +26,9 @@ __all__ = [
     "ShopSectionPublic",
     "ShopSectionUpdate",
     "SubRecipePublic",
+    "TagConflict",
+    "TagCreate",
     "TagPublic",
+    "TagUpdate",
     "UserPublic",
 ]

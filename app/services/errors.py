@@ -1,10 +1,22 @@
 """Errors a service raises when a change is refused; routers map them to responses."""
 
 from sqlalchemy.exc import IntegrityError
+from sqlmodel import SQLModel
 
 
 class ConflictError(Exception):
     """The change clashes with data already saved: a taken name, a record in use."""
+
+
+class NameTakenError(ConflictError):
+    """The name is taken in another letter case; existing is the record that has it.
+
+    The router shows it, so the front can offer the saved name instead.
+    """
+
+    def __init__(self, message: str, existing: SQLModel) -> None:
+        super().__init__(message)
+        self.existing = existing
 
 
 class ForbiddenError(Exception):
