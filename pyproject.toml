@@ -35,3 +35,10 @@ include = ["app", "tests", "alembic"]
 pythonVersion = "3.13"
 venvPath = "."
 venv = ".venv"
+
+[tool.pytest.ini_options]
+# tests/environment.py is loaded as a plugin before conftest.py, so the test database
+# and fake keys are in the environment before the app is imported.
+addopts = "-p tests.environment"
+# lets pytest find tests.environment when it starts outside the project folder
+pythonpath = ["."]
