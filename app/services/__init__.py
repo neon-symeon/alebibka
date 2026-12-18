@@ -20,7 +20,14 @@ from .occasion import (
     read_occasions,
     update_occasion,
 )
-from .recipe import read_recipe, read_recipes
+from .recipe import (
+    create_recipe,
+    delete_recipe,
+    read_recipe,
+    read_recipes,
+    to_base_unit,
+    update_recipe,
+)
 from .shop_section import (
     create_shop_section,
     delete_shop_section,
@@ -39,10 +46,12 @@ __all__ = [
     "UnknownReferenceError",
     "create_ingredient",
     "create_occasion",
+    "create_recipe",
     "create_shop_section",
     "create_tag",
     "delete_ingredient",
     "delete_occasion",
+    "delete_recipe",
     "delete_shop_section",
     "delete_tag",
     "get_or_create_google_user",
@@ -57,8 +66,10 @@ __all__ = [
     "read_shop_sections",
     "read_tag",
     "read_tags",
+    "to_base_unit",
     "update_ingredient",
     "update_occasion",
+    "update_recipe",
     "update_shop_section",
     "update_tag",
 ]

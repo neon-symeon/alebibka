@@ -79,7 +79,7 @@ def delete_tag(session: Session, tag_id: int, user: User) -> bool:
     return True
 
 
-def _find_by_name(session: Session, name: str) -> Tag | None:
+def find_tag_by_name(session: Session, name: str) -> Tag | None:
     """The tag whose name matches in any letter case, by the unique index's rule."""
 
     statement = select(Tag).where(lowered(col(Tag.name)) == lowered(name))
@@ -102,7 +102,7 @@ def _commit(session: Session, tag: Tag) -> None:
         session.rollback()
         match constraint_name(error):
             case "uq_tags_name_lower":
-                existing = _find_by_name(session, name)
+                existing = find_tag_by_name(session, name)
                 if existing is None:  # deleted between the refusal and the query
                     raise ConflictError(f"Tag {name} already exists.") from error
                 raise NameTakenError(

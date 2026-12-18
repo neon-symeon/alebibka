@@ -8,9 +8,12 @@ from .occasion import (
     OccasionUpdate,
 )
 from .recipe import (
+    RecipeCreate,
     RecipeIngredientPublic,
+    RecipeLineIn,
     RecipePublic,
     RecipePublicWithIngredients,
+    RecipeUpdate,
     SubRecipePublic,
 )
 from .shop_section import ShopSectionCreate, ShopSectionPublic, ShopSectionUpdate
@@ -27,9 +30,12 @@ __all__ = [
     "OccasionMerge",
     "OccasionPublic",
     "OccasionUpdate",
+    "RecipeCreate",
     "RecipeIngredientPublic",
+    "RecipeLineIn",
     "RecipePublic",
     "RecipePublicWithIngredients",
+    "RecipeUpdate",
     "ShopSectionCreate",
     "ShopSectionPublic",
     "ShopSectionUpdate",

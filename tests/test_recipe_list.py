@@ -16,6 +16,7 @@ URL = "/api/v1/recipes"
 # owner's e-mail, fails these tests until it is added here on purpose.
 LIST_FIELDS = {
     "id",
+    "user_id",
     "title",
     "slug",
     "description",

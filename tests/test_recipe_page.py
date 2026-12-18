@@ -48,6 +48,7 @@ def test_recipe_page_shows_recipe_fields(client: TestClient, barszcz: Recipe) ->
     assert response.status_code == 200
     assert response.json() == {
         "id": barszcz.id,
+        "user_id": barszcz.user_id,
         "title": "Barszcz czerwony na zakwasie",
         "slug": "barszcz-czerwony-na-zakwasie",
         "description": None,
