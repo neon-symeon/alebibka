@@ -24,4 +24,8 @@ class Ingredient(IngredientBase, table=True):
 
     id: int | None = Field(default=None, primary_key=True)
     section: ShopSection | None = Relationship()
-    recipe_links: list["RecipeIngredient"] = Relationship(back_populates="ingredient")
+    # passive_deletes: deleting an ingredient must not null its lines first; the
+    # database decides, and RESTRICT on recipe_ingredients.ingredient_id refuses it
+    recipe_links: list["RecipeIngredient"] = Relationship(
+        back_populates="ingredient", sa_relationship_kwargs={"passive_deletes": "all"}
+    )

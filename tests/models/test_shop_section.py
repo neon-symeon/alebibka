@@ -55,7 +55,7 @@ def test_shop_section_names_are_unique_regardless_of_case(
     session.commit()
     session.add(ShopSection(name=second))
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="uq_shop_sections_name_lower"):
         session.commit()
 
 
@@ -79,5 +79,5 @@ def test_section_used_by_an_ingredient_cannot_be_deleted(
 ) -> None:
     session.delete(warzywa)
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="ingredients_section_id_fkey"):
         session.commit()

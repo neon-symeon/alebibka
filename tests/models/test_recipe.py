@@ -98,7 +98,7 @@ def test_recipe_slugs_are_unique(session: Session, barszcz: Recipe) -> None:
         Recipe(title="Inny barszcz", slug=barszcz.slug, user_id=barszcz.user_id)
     )
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="ix_recipes_slug"):
         session.commit()
 
 

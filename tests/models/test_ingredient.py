@@ -8,7 +8,7 @@ from app.models import Ingredient, Recipe
 def test_ingredient_names_are_unique(session: Session, buraki: Ingredient) -> None:
     session.add(Ingredient(name=buraki.name))
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="ingredients_name_key"):
         session.commit()
 
 
@@ -24,5 +24,5 @@ def test_ingredient_used_by_a_recipe_cannot_be_deleted(
 ) -> None:
     session.delete(buraki)
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="recipe_ingredients_ingredient_id_fkey"):
         session.commit()

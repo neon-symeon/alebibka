@@ -21,5 +21,5 @@ def test_tag_names_are_unique_regardless_of_case(
     session.commit()
     session.add(Tag(name=second))
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="uq_tags_name_lower"):
         session.commit()

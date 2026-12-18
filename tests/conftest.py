@@ -42,6 +42,10 @@ def session(engine: Engine) -> Iterator[Session]:
     session's SAVEPOINT; the outer transaction stays open, and rolling it back removes
     everything the test wrote. Recipe from the SQLAlchemy docs, "Joining a Session into
     an External Transaction (such as for test suites)".
+
+    The outer transaction is never committed, so a DEFERRABLE INITIALLY DEFERRED
+    constraint would never be checked here: a test expecting the database to reject a
+    row would stop catching the error. Every constraint today is checked at once.
     """
     with engine.connect() as connection:
         transaction = connection.begin()

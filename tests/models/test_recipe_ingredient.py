@@ -92,5 +92,5 @@ def test_recipe_used_by_another_cannot_be_deleted(
 ) -> None:
     session.delete(zakwas)
 
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="recipe_ingredients_sub_recipe_id_fkey"):
         session.commit()
