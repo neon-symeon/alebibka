@@ -5,7 +5,12 @@ from sqlmodel import Session, col, select
 from ..db import POLISH_COLLATION
 from ..models import Ingredient, User
 from ..schemas import IngredientCreate, IngredientUpdate
-from .errors import ConflictError, UnknownReferenceError, constraint_name
+from .errors import (
+    InUseError,
+    TakenError,
+    UnknownReferenceError,
+    constraint_name,
+)
 from .permissions import ensure_author_or_admin
 
 
@@ -96,9 +101,9 @@ def _commit(session: Session, ingredient: Ingredient) -> None:
         session.rollback()
         match constraint_name(error):
             case "uq_ingredients_name_squeezed":
-                raise ConflictError(f"Ingredient {name} already exists.") from error
+                raise TakenError(f"Ingredient {name} already exists.") from error
             case "recipe_ingredients_ingredient_id_fkey":
-                raise ConflictError(
+                raise InUseError(
                     f"Ingredient {name} is used in a recipe; remove it there first."
                 ) from error
             case "ingredients_section_id_fkey":

@@ -6,8 +6,9 @@ from ..db import POLISH_COLLATION
 from ..models import Occasion, RecipeOccasion
 from ..schemas import OccasionCreate, OccasionMerge, OccasionUpdate
 from .errors import (
-    ConflictError,
+    InUseError,
     ReferenceLoopError,
+    TakenError,
     UnknownReferenceError,
     constraint_name,
 )
@@ -138,14 +139,14 @@ def _commit(session: Session, occasion: Occasion) -> None:
         session.rollback()
         match constraint_name(error):
             case "uq_occasions_name_squeezed":
-                raise ConflictError(f"Occasion {name} already exists.") from error
+                raise TakenError(f"Occasion {name} already exists.") from error
             case "uq_occasions_slug_squeezed" | "occasions_slug_key":
-                raise ConflictError(
+                raise TakenError(
                     f"Another occasion has the address /okazje/{slug} "
                     "or one differing only by dashes."
                 ) from error
             case "recipe_occasions_occasion_id_fkey":
-                raise ConflictError(
+                raise InUseError(
                     f"Occasion {name} is used in a recipe; merge it into another."
                 ) from error
             case _:

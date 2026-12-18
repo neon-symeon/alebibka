@@ -8,7 +8,15 @@ class ConflictError(Exception):
     """The change clashes with data already saved: a taken name, a record in use."""
 
 
-class NameTakenError(ConflictError):
+class TakenError(ConflictError):
+    """Another record has the name or the address, in some spelling."""
+
+
+class InUseError(ConflictError):
+    """Another record points at this one, so it cannot be deleted."""
+
+
+class NameTakenError(TakenError):
     """The name is taken in another letter case; existing is the record that has it.
 
     The router shows it, so the front can offer the saved name instead.

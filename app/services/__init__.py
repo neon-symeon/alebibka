@@ -1,8 +1,10 @@
 from .errors import (
     ConflictError,
     ForbiddenError,
+    InUseError,
     NameTakenError,
     ReferenceLoopError,
+    TakenError,
     UnknownReferenceError,
 )
 from .ingredient import (
@@ -41,8 +43,10 @@ from .user import get_or_create_google_user
 __all__ = [
     "ConflictError",
     "ForbiddenError",
+    "InUseError",
     "NameTakenError",
     "ReferenceLoopError",
+    "TakenError",
     "UnknownReferenceError",
     "create_ingredient",
     "create_occasion",

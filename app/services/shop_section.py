@@ -5,7 +5,7 @@ from sqlmodel import Session, col, select
 from ..db import POLISH_COLLATION
 from ..models import ShopSection
 from ..schemas import ShopSectionCreate, ShopSectionUpdate
-from .errors import ConflictError, constraint_name
+from .errors import InUseError, TakenError, constraint_name
 
 
 def read_shop_sections(session: Session) -> list[ShopSection]:
@@ -82,9 +82,9 @@ def _commit(session: Session, name: str) -> None:
         session.rollback()
         match constraint_name(error):
             case "uq_shop_sections_name_lower":
-                raise ConflictError(f"Shop section {name} already exists.") from error
+                raise TakenError(f"Shop section {name} already exists.") from error
             case "ingredients_section_id_fkey":
-                raise ConflictError(
+                raise InUseError(
                     f"Shop section {name} has ingredients; move them first."
                 ) from error
             case _:

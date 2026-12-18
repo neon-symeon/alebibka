@@ -10,7 +10,9 @@ from ..models.ingredient import squeezed
 from ..schemas import RecipeCreate, RecipeLineIn, RecipeUpdate
 from .errors import (
     ConflictError,
+    InUseError,
     ReferenceLoopError,
+    TakenError,
     UnknownReferenceError,
     constraint_name,
 )
@@ -300,11 +302,11 @@ def _commit(session: Session, recipe: Recipe) -> None:
         session.rollback()
         match constraint_name(error):
             case "ix_recipes_slug":
-                raise ConflictError(
+                raise TakenError(
                     f"Another recipe has the address /przepisy/{slug}/; send a slug."
                 ) from error
             case "recipe_ingredients_sub_recipe_id_fkey":
-                raise ConflictError(
+                raise InUseError(
                     f"Recipe {title} is used in another recipe; remove it there first."
                 ) from error
             case "uq_tags_name_lower":

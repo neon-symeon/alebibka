@@ -6,7 +6,12 @@ from ..db import POLISH_COLLATION
 from ..models import Tag, User
 from ..models.tag import lowered
 from ..schemas import TagCreate, TagUpdate
-from .errors import ConflictError, NameTakenError, constraint_name
+from .errors import (
+    InUseError,
+    NameTakenError,
+    TakenError,
+    constraint_name,
+)
 from .permissions import ensure_author_or_admin
 
 
@@ -104,12 +109,12 @@ def _commit(session: Session, tag: Tag) -> None:
             case "uq_tags_name_lower":
                 existing = find_tag_by_name(session, name)
                 if existing is None:  # deleted between the refusal and the query
-                    raise ConflictError(f"Tag {name} already exists.") from error
+                    raise TakenError(f"Tag {name} already exists.") from error
                 raise NameTakenError(
                     f"Tag {existing.name} already exists.", existing
                 ) from error
             case "recipe_tags_tag_id_fkey":
-                raise ConflictError(
+                raise InUseError(
                     f"Tag {name} is used in a recipe; remove it there first."
                 ) from error
             case _:
