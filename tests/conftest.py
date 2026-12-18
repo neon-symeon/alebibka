@@ -58,8 +58,21 @@ def session(engine: Engine) -> Iterator[Session]:
 
 @pytest.fixture
 def client(session: Session) -> Iterator[TestClient]:
-    """The app with its database session replaced by the test session."""
-    app.dependency_overrides[get_session] = lambda: session
+    """The app with a fresh session per request, like get_session in app/db.py.
+
+    Each request gets its own session on the test's connection, closed when the
+    request ends, so a relationship read after that fails here as in production.
+    Its commit only releases its own SAVEPOINT, so the test's rollback still removes
+    everything.
+    """
+
+    def get_test_session() -> Iterator[Session]:
+        with Session(
+            bind=session.connection(), join_transaction_mode="create_savepoint"
+        ) as request_session:
+            yield request_session
+
+    app.dependency_overrides[get_session] = get_test_session
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()
