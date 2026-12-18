@@ -15,8 +15,17 @@ from sqlmodel import Session, SQLModel, create_engine
 import app.models  # registers every table in SQLModel.metadata
 from app import app
 from app.db import get_session
-from app.models import User
+from app.models import (
+    Ingredient,
+    Occasion,
+    Recipe,
+    RecipeIngredient,
+    ShopSection,
+    Tag,
+    User,
+)
 from tests.environment import TEST_DATABASE_URL
+from tests.helpers import saved_id
 
 
 @pytest.fixture(scope="session")
@@ -88,3 +97,123 @@ def user(session: Session) -> User:
     session.commit()
     session.refresh(user)
     return user
+
+
+@pytest.fixture
+def warzywa(session: Session) -> ShopSection:
+    """A shop aisle shared by every vegetable on the shopping list."""
+    warzywa = ShopSection(name="warzywa")
+    session.add(warzywa)
+    session.commit()
+    return warzywa
+
+
+@pytest.fixture
+def buraki(session: Session, warzywa: ShopSection) -> Ingredient:
+    """A product on the shop shelf, shared by every recipe that uses beets."""
+    buraki = Ingredient(name="buraki ćwikłowe", section=warzywa)
+    session.add(buraki)
+    session.commit()
+    return buraki
+
+
+@pytest.fixture
+def czosnek(session: Session, warzywa: ShopSection) -> Ingredient:
+    czosnek = Ingredient(name="czosnek", section=warzywa)
+    session.add(czosnek)
+    session.commit()
+    return czosnek
+
+
+@pytest.fixture
+def zakwas(
+    session: Session, user: User, buraki: Ingredient, czosnek: Ingredient
+) -> Recipe:
+    """Zakwas buraczany with its own ingredient lines: 1000 g of beets and garlic."""
+    zakwas = Recipe(
+        title="Zakwas buraczany",
+        slug="zakwas-buraczany",
+        user_id=saved_id(user),
+        ingredient_links=[
+            RecipeIngredient(ingredient=buraki, quantity=1000, unit="g", position=0),
+            RecipeIngredient(ingredient=czosnek, quantity=5, unit="ząbki", position=1),
+        ],
+    )
+    session.add(zakwas)
+    session.commit()
+    session.refresh(zakwas)
+    return zakwas
+
+
+@pytest.fixture
+def barszcz(session: Session, user: User, buraki: Ingredient, zakwas: Recipe) -> Recipe:
+    """Barszcz czerwony na zakwasie: 1500 g of beets and 400 ml of the zakwas.
+
+    The lines are added in reverse position order, so a test that gets them back as
+    0, 1 proves the order_by on Recipe.ingredient_links, not the insertion order.
+    """
+    barszcz = Recipe(
+        title="Barszcz czerwony na zakwasie",
+        slug="barszcz-czerwony-na-zakwasie",
+        user_id=saved_id(user),
+        servings=4,
+        source_title="Święta bez pszenicy",
+        source_page=147,
+        tags=[Tag(name="bezGlutenu")],
+        ingredient_links=[
+            RecipeIngredient(sub_recipe=zakwas, quantity=400, unit="ml", position=1),
+            RecipeIngredient(ingredient=buraki, quantity=1500, unit="g", position=0),
+        ],
+    )
+    session.add(barszcz)
+    session.commit()
+    session.refresh(barszcz)
+    return barszcz
+
+
+@pytest.fixture
+def wigilia(session: Session) -> Occasion:
+    wigilia = Occasion(name="Wigilia", slug="wigilia")
+    session.add(wigilia)
+    session.commit()
+    return wigilia
+
+
+@pytest.fixture
+def wielkanoc(session: Session) -> Occasion:
+    wielkanoc = Occasion(name="Wielkanoc", slug="wielkanoc")
+    session.add(wielkanoc)
+    session.commit()
+    return wielkanoc
+
+
+@pytest.fixture
+def recipes(
+    session: Session, user: User, wigilia: Occasion, wielkanoc: Occasion
+) -> None:
+    """Six recipes whose titles sort differently in Polish than by character code.
+
+    Ć comes before Z in Polish, after it by code. Sernik is for both occasions;
+    Czekolada has no occasion, tag or ingredient line.
+    """
+    owner = saved_id(user)
+    session.add_all(
+        [
+            Recipe(title="Żurek", slug="zurek", user_id=owner, occasions=[wigilia]),
+            Recipe(title="Ćwikła", slug="cwikla", user_id=owner, occasions=[wigilia]),
+            Recipe(
+                title="Zupa grzybowa", slug="zupa", user_id=owner, occasions=[wigilia]
+            ),
+            Recipe(
+                title="Mazurek", slug="mazurek", user_id=owner, occasions=[wielkanoc]
+            ),
+            Recipe(
+                title="Sernik",
+                slug="sernik",
+                user_id=owner,
+                occasions=[wigilia, wielkanoc],
+            ),
+            Recipe(title="Czekolada", slug="czekolada", user_id=owner, occasions=[]),
+        ]
+    )
+    session.commit()

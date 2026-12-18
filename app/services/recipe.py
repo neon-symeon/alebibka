@@ -18,3 +18,10 @@ def read_recipes(session: Session, occasion: str | None) -> list[Recipe]:
     statement = statement.order_by(collate(col(Recipe.title), POLISH_COLLATION))
 
     return list(session.exec(statement).all())
+
+
+def read_recipe(session: Session, slug: str) -> Recipe | None:
+
+    statement = select(Recipe).where(col(Recipe.slug) == slug)
+
+    return session.exec(statement).first()
