@@ -54,7 +54,8 @@ SERVICE_ERRORS = (
 )
 
 # RFC 9110 §15.5.16: a 415 may say in Accept which media types would be taken
-PHOTO_ACCEPT = ", ".join(ACCEPTED_FORMATS.values())
+# (MPO is a JPEG, so image/jpeg once)
+PHOTO_ACCEPT = ", ".join(dict.fromkeys(ACCEPTED_FORMATS.values()))
 
 
 def refused(error: Exception) -> ProblemError:

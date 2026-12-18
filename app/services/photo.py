@@ -41,6 +41,9 @@ ACCEPTED_FORMATS = {
     "WEBP": "image/webp",
     "AVIF": "image/avif",
     "HEIF": "image/heic",
+    # a JPEG with more pictures inside (CIPA DC-007), e.g. an iPhone photo saved as
+    # .JPEG: Pillow names it MPO and opens the main picture first
+    "MPO": "image/jpeg",
 }
 
 

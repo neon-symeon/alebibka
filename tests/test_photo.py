@@ -56,6 +56,19 @@ def test_every_accepted_format_becomes_a_square_avif(fmt: str) -> None:
     assert photo.size == (PHOTO_SIZE, PHOTO_SIZE)
 
 
+def test_a_jpeg_with_more_pictures_inside_gives_the_main_one() -> None:
+    """MPO: a JPEG followed by more pictures, e.g. from an iPhone; Pillow opens it
+    as MPO, not JPEG. The main picture (the first) becomes the photo."""
+    main, extra = red_and_blue(), Image.new("RGB", (1200, 800), (0, 255, 0))
+    upload = encoded(main, "MPO", save_all=True, append_images=[extra])
+    assert Image.open(io.BytesIO(upload)).format == "MPO"
+
+    photo = opened(square_avif(upload))
+
+    assert is_near(photo, (50, 384), RED)
+    assert is_near(photo, (718, 384), BLUE)
+
+
 def test_the_square_is_cut_from_the_middle_not_squeezed() -> None:
     """Of 1200 x 800 the middle 800 x 800 stays (x 200-1000).
 
