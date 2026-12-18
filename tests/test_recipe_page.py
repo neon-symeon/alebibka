@@ -21,10 +21,14 @@ def jajecznica(session: Session, user: User) -> Recipe:
         user_id=saved_id(user),
         ingredient_links=[
             RecipeIngredient(
-                ingredient=Ingredient(name="jajka"), quantity=3, position=0
+                ingredient=Ingredient(name="jajka", user_id=saved_id(user)),
+                quantity=3,
+                position=0,
             ),
             RecipeIngredient(
-                ingredient=Ingredient(name="sól"), note="do smaku", position=1
+                ingredient=Ingredient(name="sól", user_id=saved_id(user)),
+                note="do smaku",
+                position=1,
             ),
         ],
     )

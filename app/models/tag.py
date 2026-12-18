@@ -27,3 +27,5 @@ class Tag(TagBase, table=True):
     )
 
     id: int | None = Field(default=None, primary_key=True)
+    # who added it: only they or an admin may change or delete it
+    user_id: int = Field(foreign_key="users.id", index=True)

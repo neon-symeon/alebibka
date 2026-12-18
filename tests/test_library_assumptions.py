@@ -19,7 +19,7 @@ def test_sqlmodel_table_constructor_skips_validation() -> None:
     If this test fails, SQLModel started validating in the constructor: the rule
     still holds, but this note and the service code can be simplified.
     """
-    assert Tag(name="  ").name == "  "  # constructor: stored as given
+    assert Tag(name="  ", user_id=1).name == "  "  # constructor: stored as given
 
     with pytest.raises(ValidationError):
-        Tag.model_validate({"name": "  "})  # model_validate: rejected
+        Tag.model_validate({"name": "  ", "user_id": 1})  # model_validate: rejected

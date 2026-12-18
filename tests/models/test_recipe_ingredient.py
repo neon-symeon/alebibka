@@ -33,10 +33,14 @@ def test_ingredient_lines_come_in_position_order(
 ) -> None:
     # buraki and zakwas are at positions 0 and 1; add the next lines out of order
     barszcz.ingredient_links.append(
-        RecipeIngredient(ingredient=Ingredient(name="pieprz"), position=3)
+        RecipeIngredient(
+            ingredient=Ingredient(name="pieprz", user_id=barszcz.user_id), position=3
+        )
     )
     barszcz.ingredient_links.append(
-        RecipeIngredient(ingredient=Ingredient(name="sól"), position=2)  # to taste
+        RecipeIngredient(  # to taste
+            ingredient=Ingredient(name="sól", user_id=barszcz.user_id), position=2
+        )
     )
     session.commit()
     session.expire(barszcz)  # forget the list in memory, read it again from the db

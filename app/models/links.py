@@ -16,10 +16,11 @@ class RecipeTag(SQLModel, table=True):
     recipe_id: int = Field(
         foreign_key="recipes.id", primary_key=True, ondelete="CASCADE"
     )
+
     # own index: the primary key starts with recipe_id, so "recipes with this tag"
-    # cannot use it
+    # cannot use it. RESTRICT: a tag in someone's recipe cannot vanish from it
     tag_id: int = Field(
-        foreign_key="tags.id", primary_key=True, index=True, ondelete="CASCADE"
+        foreign_key="tags.id", primary_key=True, index=True, ondelete="RESTRICT"
     )
 
 

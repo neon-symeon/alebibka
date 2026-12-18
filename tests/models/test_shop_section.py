@@ -3,7 +3,8 @@ from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 
-from app.models import Ingredient, ShopSection
+from app.models import Ingredient, ShopSection, User
+from tests.helpers import saved_id
 
 from .helpers import SHOP_SECTION
 
@@ -59,8 +60,8 @@ def test_shop_section_names_are_unique_regardless_of_case(
         session.commit()
 
 
-def test_ingredient_without_a_section_is_saved(session: Session) -> None:
-    kmin = Ingredient(name="kmin rzymski")
+def test_ingredient_without_a_section_is_saved(session: Session, user: User) -> None:
+    kmin = Ingredient(name="kmin rzymski", user_id=saved_id(user))
     session.add(kmin)
     session.commit()
 

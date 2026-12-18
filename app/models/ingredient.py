@@ -46,7 +46,12 @@ class Ingredient(IngredientBase, table=True):
     )
 
     id: int | None = Field(default=None, primary_key=True)
+
+    # who added it: only they or an admin may change or delete it
+    user_id: int = Field(foreign_key="users.id", index=True)
+
     section: ShopSection | None = Relationship()
+
     # passive_deletes: deleting an ingredient must not null its lines first; the
     # database decides, and RESTRICT on recipe_ingredients.ingredient_id refuses it
     recipe_links: list["RecipeIngredient"] = Relationship(

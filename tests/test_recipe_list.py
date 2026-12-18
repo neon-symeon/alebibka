@@ -194,7 +194,7 @@ def test_tag_filter_accepts_a_name_in_nfd(
             title="Paluszki",
             slug="paluszki",
             user_id=saved_id(user),
-            tags=[Tag(name="przekąski")],
+            tags=[Tag(name="przekąski", user_id=saved_id(user))],
         )
     )
     session.commit()

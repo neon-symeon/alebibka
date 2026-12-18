@@ -4,7 +4,8 @@ from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 
-from app.models import Recipe, User
+from app.models import Ingredient, Tag, User
+from tests.helpers import saved_id
 
 from .helpers import USER
 
@@ -58,10 +59,29 @@ def test_user_email_and_google_sub_are_unique(
         session.commit()
 
 
-def test_user_with_recipes_cannot_be_deleted(
-    session: Session, user: User, barszcz: Recipe
-) -> None:
+@pytest.mark.usefixtures("recipes")
+def test_user_with_recipes_cannot_be_deleted(session: Session, user: User) -> None:
+    # recipes, not barszcz: no ingredients or tags of this user, so no other foreign
+    # key can refuse the delete first
     session.delete(user)
 
     with pytest.raises(IntegrityError, match="recipes_user_id_fkey"):
+        session.commit()
+
+
+def test_user_with_ingredients_cannot_be_deleted(
+    session: Session, user: User, buraki: Ingredient
+) -> None:
+    session.delete(user)
+
+    with pytest.raises(IntegrityError, match="ingredients_user_id_fkey"):
+        session.commit()
+
+
+def test_user_with_tags_cannot_be_deleted(session: Session, user: User) -> None:
+    session.add(Tag(name="bezGlutenu", user_id=saved_id(user)))
+    session.commit()
+    session.delete(user)
+
+    with pytest.raises(IntegrityError, match="tags_user_id_fkey"):
         session.commit()

@@ -4,7 +4,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session
 
-from app.models import Ingredient, Occasion, ShopSection, Tag
+from app.models import Ingredient, Occasion, ShopSection, Tag, User
+from tests.helpers import saved_id
 
 LIST_URLS = [
     "/api/v1/ingredients",
@@ -23,14 +24,14 @@ def test_no_rows_give_an_empty_list(client: TestClient, url: str) -> None:
 
 
 def test_ingredients_are_sorted_in_polish_order(
-    client: TestClient, session: Session
+    client: TestClient, session: Session, user: User
 ) -> None:
     # by character code "zakwas" < "ćwikła" < "żurawina"; in Polish ć < z < ż
     session.add_all(
         [
-            Ingredient(name="żurawina"),
-            Ingredient(name="ćwikła"),
-            Ingredient(name="zakwas"),
+            Ingredient(name="żurawina", user_id=saved_id(user)),
+            Ingredient(name="ćwikła", user_id=saved_id(user)),
+            Ingredient(name="zakwas", user_id=saved_id(user)),
         ]
     )
     session.commit()
@@ -52,8 +53,17 @@ def test_ingredient_shows_its_section(
     ]
 
 
-def test_tags_are_sorted_in_polish_order(client: TestClient, session: Session) -> None:
-    session.add_all([Tag(name="żytnie"), Tag(name="ćwiczenie"), Tag(name="zupa")])
+def test_tags_are_sorted_in_polish_order(
+    client: TestClient, session: Session, user: User
+) -> None:
+    owner = saved_id(user)
+    session.add_all(
+        [
+            Tag(name="żytnie", user_id=owner),
+            Tag(name="ćwiczenie", user_id=owner),
+            Tag(name="zupa", user_id=owner),
+        ]
+    )
     session.commit()
 
     response = client.get("/api/v1/tags")

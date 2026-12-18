@@ -7,7 +7,8 @@ RECIPE = {"title": "Barszcz", "slug": "barszcz", "user_id": 1}
 LINE = {"recipe_id": 1, "ingredient_id": 1}
 SHOP_SECTION = {"name": "warzywa"}
 OCCASION = {"name": "Wigilia", "slug": "wigilia"}
-TAG = {"name": "bezGlutenu"}
+TAG = {"name": "bezGlutenu", "user_id": 1}
+INGREDIENT = {"name": "buraki", "user_id": 1}
 USER = {"email": "ola@example.com", "name": "Ola", "google_sub": "1"}
 
 

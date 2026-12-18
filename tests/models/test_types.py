@@ -8,7 +8,7 @@ from sqlmodel import SQLModel
 
 from app.models import Ingredient, Occasion, Recipe, RecipeIngredient, Tag
 
-from .helpers import LINE, OCCASION, RECIPE, TAG
+from .helpers import INGREDIENT, LINE, OCCASION, RECIPE, TAG
 
 # --- OptionalText ---
 
@@ -96,13 +96,13 @@ def test_slug_rejects_what_has_no_letters_or_digits(typed: object) -> None:
     ],
 )
 def test_tag_name_becomes_camel_case(typed: str, saved: str) -> None:
-    assert Tag.model_validate({"name": typed}).name == saved
+    assert Tag.model_validate({**TAG, "name": typed}).name == saved
 
 
 @pytest.mark.parametrize("typed", ["", "  ", "bez#glutenu", "2026wigilia", 123])
 def test_tag_name_rejects_what_cannot_be_camel_case(typed: object) -> None:
     with pytest.raises(ValidationError):
-        Tag.model_validate({"name": typed})
+        Tag.model_validate({**TAG, "name": typed})
 
 
 # --- max_length after conversion ---
@@ -136,9 +136,9 @@ def test_max_length_counts_the_converted_text(
 @pytest.mark.parametrize(
     ("model", "required", "field", "typed"),
     [
-        (Ingredient, {}, "name", "buraki ćwikłowe"),
+        (Ingredient, INGREDIENT, "name", "buraki ćwikłowe"),
         (RecipeIngredient, LINE, "note", "do smaku, żółć"),
-        (Tag, {}, "name", "przekąski"),
+        (Tag, TAG, "name", "przekąski"),
     ],
     ids=["stripped", "optional-text", "camel-case"],
 )

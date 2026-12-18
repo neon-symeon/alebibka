@@ -145,9 +145,9 @@ def warzywa(session: Session) -> ShopSection:
 
 
 @pytest.fixture
-def buraki(session: Session, warzywa: ShopSection) -> Ingredient:
+def buraki(session: Session, user: User, warzywa: ShopSection) -> Ingredient:
     """A product on the shop shelf, shared by every recipe that uses beets."""
-    buraki = Ingredient(name="buraki ćwikłowe", section=warzywa)
+    buraki = Ingredient(name="buraki ćwikłowe", section=warzywa, user_id=saved_id(user))
     session.add(buraki)
     session.commit()
 
@@ -155,8 +155,8 @@ def buraki(session: Session, warzywa: ShopSection) -> Ingredient:
 
 
 @pytest.fixture
-def czosnek(session: Session, warzywa: ShopSection) -> Ingredient:
-    czosnek = Ingredient(name="czosnek", section=warzywa)
+def czosnek(session: Session, user: User, warzywa: ShopSection) -> Ingredient:
+    czosnek = Ingredient(name="czosnek", section=warzywa, user_id=saved_id(user))
     session.add(czosnek)
     session.commit()
 
@@ -198,7 +198,7 @@ def barszcz(session: Session, user: User, buraki: Ingredient, zakwas: Recipe) ->
         servings=4,
         source_title="Święta bez pszenicy",
         source_page=147,
-        tags=[Tag(name="bezGlutenu")],
+        tags=[Tag(name="bezGlutenu", user_id=saved_id(user))],
         ingredient_links=[
             RecipeIngredient(sub_recipe=zakwas, quantity=400, unit="ml", position=1),
             RecipeIngredient(ingredient=buraki, quantity=1500, unit="g", position=0),
