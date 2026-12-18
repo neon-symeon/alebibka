@@ -95,6 +95,35 @@ def test_occasions_are_sorted_in_polish_order(
     ]
 
 
+def test_occasions_sort_by_position_then_polish_name(
+    client: TestClient, session: Session
+) -> None:
+    """By the calendar once an admin sets positions; a tie goes by Polish name.
+
+    Without the position Boże Narodzenie would come first; by character code
+    "Środa" would come after "Wielkanoc".
+    """
+    session.add_all(
+        [
+            Occasion(name="Wielkanoc", slug="wielkanoc", position=2),
+            Occasion(name="Środa Popielcowa", slug="sroda-popielcowa", position=2),
+            Occasion(name="Boże Narodzenie", slug="boze-narodzenie", position=1),
+            Occasion(name="Wigilia", slug="wigilia", position=0),
+        ]
+    )
+    session.commit()
+
+    response = client.get("/api/v1/occasions")
+
+    assert response.status_code == 200
+    assert [(row["name"], row["position"]) for row in response.json()] == [
+        ("Wigilia", 0),
+        ("Boże Narodzenie", 1),
+        ("Środa Popielcowa", 2),
+        ("Wielkanoc", 2),
+    ]
+
+
 def test_shop_sections_sort_by_position_then_polish_name(
     client: TestClient, session: Session
 ) -> None:

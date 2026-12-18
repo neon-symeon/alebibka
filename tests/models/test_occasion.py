@@ -8,12 +8,14 @@ from app.models import Occasion, Recipe
 @pytest.mark.parametrize(
     ("name", "slug", "constraint"),
     [
-        ("Wigilia", "wigilia-2", "occasions_name_key"),
+        ("wigilia", "wigilia-2", "uq_occasions_name_squeezed"),
+        ("WIGI LIA", "wigilia-2", "uq_occasions_name_squeezed"),
         ("Wigilia 2", "wigilia", "occasions_slug_key"),
+        ("Wigilia 2", "wigi-lia", "uq_occasions_slug_squeezed"),
     ],
-    ids=["same-name", "same-slug"],
+    ids=["name-in-other-case", "name-with-spaces", "same-slug", "slug-with-dashes"],
 )
-def test_occasion_name_and_slug_are_unique(
+def test_occasions_differing_only_in_case_spaces_or_dashes_clash(
     session: Session, name: str, slug: str, constraint: str
 ) -> None:
     session.add(Occasion(name="Wigilia", slug="wigilia"))
@@ -21,6 +23,20 @@ def test_occasion_name_and_slug_are_unique(
     session.add(Occasion(name=name, slug=slug))
 
     with pytest.raises(IntegrityError, match=constraint):
+        session.commit()
+
+
+def test_polish_letters_clash_through_the_slug(session: Session) -> None:
+    """The slug is ASCII, so "Boże Narodzenie" and "bozenarodzenie" meet there."""
+    session.add(
+        Occasion.model_validate({"name": "Boże Narodzenie", "slug": "Boże Narodzenie"})
+    )
+    session.commit()
+    session.add(
+        Occasion.model_validate({"name": "bozenarodzenie", "slug": "bozenarodzenie"})
+    )
+
+    with pytest.raises(IntegrityError, match="uq_occasions_slug_squeezed"):
         session.commit()
 
 

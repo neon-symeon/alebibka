@@ -27,6 +27,13 @@ class UnknownReferenceError(Exception):
     """The data points at a record that does not exist, e.g. an unknown shop section."""
 
 
+class ReferenceLoopError(Exception):
+    """The change makes a record point at itself, e.g. an occasion merged into itself.
+
+    Later also a recipe that uses itself through its sub-recipes.
+    """
+
+
 def constraint_name(error: IntegrityError) -> str | None:
     """The name of the constraint or index PostgreSQL reports, e.g. its fkey name.
 

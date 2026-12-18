@@ -4,7 +4,12 @@ the services' refusals to status codes."""
 from fastapi import HTTPException, status
 
 from ..schemas import ErrorDetail
-from ..services import ConflictError, ForbiddenError, UnknownReferenceError
+from ..services import (
+    ConflictError,
+    ForbiddenError,
+    ReferenceLoopError,
+    UnknownReferenceError,
+)
 
 ErrorResponses = dict[int | str, dict[str, type[ErrorDetail] | str]]
 
@@ -24,14 +29,19 @@ AUTHOR_RESPONSES = SIGNED_IN_RESPONSE | error_response(
 )
 
 # what a service raises when it refuses a change; refused() maps each to a code
-SERVICE_ERRORS = (ForbiddenError, ConflictError, UnknownReferenceError)
+SERVICE_ERRORS = (
+    ForbiddenError,
+    ConflictError,
+    UnknownReferenceError,
+    ReferenceLoopError,
+)
 
 
 def refused(error: Exception) -> HTTPException:
-    """The service's refusal as a response: 403, 409, or 422 for an unknown record.
+    """The service's refusal as a response: 403, 409 or 422.
 
-    The 422 is left out of the routers' responses: it would replace the validation
-    errors' schema in OpenAPI.
+    422 for an unknown record or one pointing at itself. The 422 is left out of the
+    routers' responses: it would replace the validation errors' schema in OpenAPI.
     """
 
     match error:
