@@ -3,9 +3,12 @@ from .errors import (
     ForbiddenError,
     InUseError,
     NameTakenError,
+    NoPhotoError,
+    PhotoTooLargeError,
     ReferenceLoopError,
     TakenError,
     UnknownReferenceError,
+    UnsupportedPhotoError,
 )
 from .ingredient import (
     create_ingredient,
@@ -21,6 +24,12 @@ from .occasion import (
     read_occasion,
     read_occasions,
     update_occasion,
+)
+from .photo import (
+    ACCEPTED_FORMATS,
+    delete_recipe_photo,
+    save_recipe_photo,
+    square_avif,
 )
 from .recipe import (
     create_recipe,
@@ -41,13 +50,17 @@ from .tag import create_tag, delete_tag, read_tag, read_tags, update_tag
 from .user import get_or_create_google_user
 
 __all__ = [
+    "ACCEPTED_FORMATS",
     "ConflictError",
     "ForbiddenError",
     "InUseError",
     "NameTakenError",
+    "NoPhotoError",
+    "PhotoTooLargeError",
     "ReferenceLoopError",
     "TakenError",
     "UnknownReferenceError",
+    "UnsupportedPhotoError",
     "create_ingredient",
     "create_occasion",
     "create_recipe",
@@ -56,6 +69,7 @@ __all__ = [
     "delete_ingredient",
     "delete_occasion",
     "delete_recipe",
+    "delete_recipe_photo",
     "delete_shop_section",
     "delete_tag",
     "get_or_create_google_user",
@@ -70,6 +84,8 @@ __all__ = [
     "read_shop_sections",
     "read_tag",
     "read_tags",
+    "save_recipe_photo",
+    "square_avif",
     "to_base_unit",
     "update_ingredient",
     "update_occasion",

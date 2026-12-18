@@ -11,6 +11,9 @@ __pycache__/
 .coverage
 htmlcov/
 
+# recipe photos uploaded locally (media_dir)
+media/
+
 # frontend
 node_modules/
 

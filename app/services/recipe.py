@@ -16,6 +16,7 @@ from .errors import (
     UnknownReferenceError,
     constraint_name,
 )
+from .media import remove_photo_file
 from .permissions import ensure_author_or_admin
 from .tag import find_tag_by_name
 
@@ -172,8 +173,10 @@ def delete_recipe(session: Session, slug: str, user: User) -> bool:
         return False
     ensure_author_or_admin(user, recipe.user_id)
 
+    photo = recipe.image_url
     session.delete(recipe)
     _commit(session, recipe)
+    remove_photo_file(photo)  # after the commit: a refused delete keeps the photo
 
     return True
 

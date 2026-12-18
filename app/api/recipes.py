@@ -1,11 +1,22 @@
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query, Request, Response, status
-from pydantic import BeforeValidator
+from fastapi import (
+    APIRouter,
+    File,
+    Form,
+    HTTPException,
+    Path,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
+from pydantic import BeforeValidator, StringConstraints
 
 from ..db import SessionDependency
 from ..models import Recipe
-from ..models.types import to_nfc
+from ..models.types import blank_to_none, to_nfc
 from ..schemas import (
     RecipeCreate,
     RecipePublic,
@@ -15,10 +26,13 @@ from ..schemas import (
 from ..services import (
     create_recipe,
     delete_recipe,
+    delete_recipe_photo,
     read_recipe,
     read_recipes,
+    save_recipe_photo,
     update_recipe,
 )
+from ..services.photo import MAX_PHOTO_BYTES
 from .dependencies import CurrentUser
 from .responses import (
     AUTHOR_RESPONSES,
@@ -35,6 +49,25 @@ CONFLICT_RESPONSE = error_response(
     status.HTTP_409_CONFLICT,
     "Address taken (send a slug), or another recipe uses this one as a sub-recipe",
 )
+
+PHOTO_RESPONSES = error_response(
+    status.HTTP_413_CONTENT_TOO_LARGE, "Photo over 10 MB, or too many pixels"
+) | error_response(
+    status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+    "Not a JPEG, PNG, WebP, AVIF or HEIC picture; the Accept header lists them",
+)
+
+# OptionalText with the length inside, on the text: Form(max_length=255) would be
+# checked after "   " became None and fail with a 500 (TypeError on len(None))
+PhotoAlt = Annotated[
+    Annotated[str, StringConstraints(max_length=255)] | None,
+    BeforeValidator(blank_to_none),
+    BeforeValidator(to_nfc),
+    Form(
+        description="What the photo shows; empty: the title stands in",
+        examples=["Barszcz w białej filiżance, obok uszka"],
+    ),
+]
 
 RecipeSlug = Annotated[
     str,
@@ -167,3 +200,55 @@ def delete_recipe_endpoint(
         raise refused(error) from error
 
     if not deleted: raise not_found(slug)  # fmt: skip
+
+
+@router.put(
+    "/{slug}/image",
+    response_model=RecipePublicWithIngredients,
+    responses=AUTHOR_RESPONSES | NOT_FOUND_RESPONSE | PHOTO_RESPONSES,
+)
+def put_recipe_image(
+    session: SessionDependency,
+    user: CurrentUser,
+    slug: RecipeSlug,
+    file: Annotated[
+        UploadFile, File(description="The photo: JPEG, PNG, WebP, AVIF or HEIC")
+    ],
+    alt: PhotoAlt = None,
+) -> Recipe:
+    """Set the recipe's photo, replacing the old one; its author or an admin.
+
+    Saved as a 768 x 768 square cut from the middle, AVIF, without EXIF (no place,
+    no phone). The address changes with every photo. The description sent replaces
+    the old one.
+    """
+
+    # one byte over the limit is enough to know the photo is too large
+    data = file.file.read(MAX_PHOTO_BYTES + 1)
+    try:
+        recipe = save_recipe_photo(session, slug, data, alt, user)
+    except SERVICE_ERRORS as error:
+        raise refused(error) from error
+
+    if recipe is None: raise not_found(slug)  # fmt: skip
+
+    return recipe
+
+
+@router.delete(
+    "/{slug}/image",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=AUTHOR_RESPONSES
+    | error_response(status.HTTP_404_NOT_FOUND, "Recipe not found, or it has no photo"),
+)
+def delete_recipe_image(
+    session: SessionDependency, user: CurrentUser, slug: RecipeSlug
+) -> None:
+    """Remove the recipe's photo and its description; its author or an admin."""
+
+    try:
+        recipe = delete_recipe_photo(session, slug, user)
+    except SERVICE_ERRORS as error:
+        raise refused(error) from error
+
+    if recipe is None: raise not_found(slug)  # fmt: skip

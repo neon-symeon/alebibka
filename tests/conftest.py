@@ -4,6 +4,7 @@ The test database address and the fake keys are set earlier, in tests/environmen
 which pytest loads before this file (see [tool.pytest.ini_options] in pyproject.toml).
 """
 
+import shutil
 from collections.abc import Callable, Iterator
 
 import pytest
@@ -14,6 +15,7 @@ from sqlmodel import Session, SQLModel, create_engine
 import app.models  # registers every table in SQLModel.metadata
 from app import app
 from app.api.dependencies import get_current_user
+from app.config import get_settings
 from app.db import get_session
 from app.models import (
     Ingredient,
@@ -41,6 +43,23 @@ def engine() -> Iterator[Engine]:
     SQLModel.metadata.create_all(engine)
     yield engine
     engine.dispose()
+
+
+@pytest.fixture(autouse=True)
+def empty_media_dir() -> Iterator[None]:
+    """Remove the photos a test saved, so the next one starts with an empty folder.
+
+    The folder itself stays: app/main.py serves it from the moment the app is
+    imported (tests/environment.py names it). Without this, a file left by one test
+    can make another pass by chance, e.g. when both save a photo with the same name.
+    """
+    yield
+    media_dir = get_settings().media_dir
+    for path in media_dir.iterdir():
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
 
 
 @pytest.fixture

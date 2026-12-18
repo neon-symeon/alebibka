@@ -19,6 +19,16 @@ class RecipePublic(RecipeBase):
     # the front shows "change" and "delete" only to the author (or an admin)
     user_id: int
 
+    @model_validator(mode="after")
+    def title_as_image_alt(self):
+        """A photo without its own description gets the title, as on przepisy.lidl.pl.
+
+        Without a photo there is nothing to describe, so the field stays empty.
+        """
+        if self.image_url is not None and self.image_alt is None:
+            self.image_alt = self.title
+        return self
+
 
 class RecipePublicWithIngredients(RecipePublic):
     """One recipe on its page: ingredient lines in list order, tags, occasions."""
@@ -142,6 +152,9 @@ class RecipeUpdate(BaseModel):
     source_year: int | None = Field(default=None, ge=1800, le=2100)
     source_url: OptionalText = Field(default=None, max_length=500)
     source_page: int | None = Field(default=None, ge=1)
+    # the photo itself comes through PUT /recipes/{slug}/image; its description may
+    # be corrected here without a new photo, keeping the slug and the file name
+    image_alt: OptionalText = Field(default=None, max_length=255)
 
     ingredients: list[RecipeLineIn] | None = None
     tags: list[TagName] | None = None

@@ -6,12 +6,16 @@ from pydantic import BaseModel
 
 from ..schemas import Problem
 from ..services import (
+    ACCEPTED_FORMATS,
     ConflictError,
     ForbiddenError,
     InUseError,
+    NoPhotoError,
+    PhotoTooLargeError,
     ReferenceLoopError,
     TakenError,
     UnknownReferenceError,
+    UnsupportedPhotoError,
 )
 from .problems import (
     IN_USE,
@@ -44,11 +48,17 @@ SERVICE_ERRORS = (
     ConflictError,
     UnknownReferenceError,
     ReferenceLoopError,
+    NoPhotoError,
+    PhotoTooLargeError,
+    UnsupportedPhotoError,
 )
+
+# RFC 9110 §15.5.16: a 415 may say in Accept which media types would be taken
+PHOTO_ACCEPT = ", ".join(ACCEPTED_FORMATS.values())
 
 
 def refused(error: Exception) -> ProblemError:
-    """The service's refusal as a problem: 403, 409 or 422, with its type.
+    """The service's refusal as a problem: 403, 404, 409, 413, 415 or 422.
 
     The 422s share the validation errors' entry in OpenAPI (app/api/problems.py);
     their type tells an unknown record from a loop.
@@ -57,6 +67,16 @@ def refused(error: Exception) -> ProblemError:
     match error:
         case ForbiddenError():
             return ProblemError(status.HTTP_403_FORBIDDEN, str(error))
+        case NoPhotoError():
+            return ProblemError(status.HTTP_404_NOT_FOUND, str(error))
+        case PhotoTooLargeError():
+            return ProblemError(status.HTTP_413_CONTENT_TOO_LARGE, str(error))
+        case UnsupportedPhotoError():
+            return ProblemError(
+                status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                str(error),
+                headers={"Accept": PHOTO_ACCEPT},
+            )
         case TakenError():
             return ProblemError(status.HTTP_409_CONFLICT, str(error), TAKEN)
         case InUseError():

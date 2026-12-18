@@ -17,6 +17,8 @@ class RecipeBase(SQLModel):
     time_minutes: int | None = Field(default=None, ge=1)
     servings: int | None = Field(default=None, ge=1)
     image_url: OptionalText = Field(default=None, max_length=500)
+    # what the photo shows, for screen readers and Google; empty: the title stands in
+    image_alt: OptionalText = Field(default=None, max_length=255)
     # where the recipe comes from
     author: OptionalText = Field(default=None, max_length=255)
     source_title: OptionalText = Field(default=None, max_length=255)

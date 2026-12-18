@@ -7,7 +7,10 @@ do: sorting the imports puts `import app.models` first, and the app would read t
 real .env.
 """
 
+import atexit
 import os
+import shutil
+import tempfile
 from pathlib import Path
 
 from pydantic import PostgresDsn
@@ -46,6 +49,11 @@ def read_test_database_url() -> str:
 
 TEST_DATABASE_URL = read_test_database_url()
 
+# Photos saved by tests go to a fresh folder, removed when the run ends, so a test
+# never writes into the project's media/ folder.
+MEDIA_DIR = tempfile.mkdtemp(prefix="alebibka-media-")
+atexit.register(shutil.rmtree, MEDIA_DIR, ignore_errors=True)
+
 # Environment variables win over .env, so the app gets the test database and fake
 # keys; real keys never reach a test. The server hook has no .env at all.
 os.environ.update(
@@ -55,4 +63,5 @@ os.environ.update(
     SESSION_SECRET="test-session-secret",
     SESSION_HTTPS_ONLY="false",
     ADMIN_EMAILS='["admin@example.com"]',
+    MEDIA_DIR=MEDIA_DIR,
 )

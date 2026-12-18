@@ -19,6 +19,7 @@ from .helpers import INGREDIENT, LINE, OCCASION, RECIPE, TAG
         (Recipe, "description", RECIPE),
         (Recipe, "instructions", RECIPE),
         (Recipe, "image_url", RECIPE),
+        (Recipe, "image_alt", RECIPE),
         (Recipe, "author", RECIPE),
         (Recipe, "source_title", RECIPE),
         (Recipe, "source_url", RECIPE),

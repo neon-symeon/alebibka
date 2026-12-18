@@ -42,6 +42,18 @@ class ReferenceLoopError(Exception):
     """
 
 
+class PhotoTooLargeError(Exception):
+    """The upload is bigger than the server takes, in bytes or in pixels."""
+
+
+class UnsupportedPhotoError(Exception):
+    """The upload is not a picture in one of the accepted formats."""
+
+
+class NoPhotoError(Exception):
+    """The recipe has no photo to delete."""
+
+
 def constraint_name(error: IntegrityError) -> str | None:
     """The name of the constraint or index PostgreSQL reports, e.g. its fkey name.
 

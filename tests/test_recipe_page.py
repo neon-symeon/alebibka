@@ -56,6 +56,7 @@ def test_recipe_page_shows_recipe_fields(client: TestClient, barszcz: Recipe) ->
         "time_minutes": None,
         "servings": 4,
         "image_url": None,
+        "image_alt": None,
         "author": None,
         "source_title": "Święta bez pszenicy",
         "source_year": barszcz.source_year,

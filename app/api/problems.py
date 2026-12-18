@@ -56,9 +56,11 @@ class ProblemError(HTTPException):
         status_code: int,
         detail: str,
         problem_type: str = ABOUT_BLANK,
+        *,
+        headers: dict[str, str] | None = None,
         **extensions: Any,
     ) -> None:
-        super().__init__(status_code=status_code, detail=detail)
+        super().__init__(status_code=status_code, detail=detail, headers=headers)
         self.problem_type = problem_type
         self.extensions = extensions
 

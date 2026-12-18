@@ -24,6 +24,7 @@ LIST_FIELDS = {
     "time_minutes",
     "servings",
     "image_url",
+    "image_alt",
     "author",
     "source_title",
     "source_year",

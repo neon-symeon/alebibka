@@ -1,9 +1,11 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from .api import auth, health, ingredients, occasions, recipes, shop_sections, tags
 from .api.problems import install_problem_details
 from .config import get_settings
+from .services.media import MEDIA_URL
 
 app = FastAPI(
     title="aleBibka",
@@ -29,3 +31,8 @@ app.include_router(ingredients.router, prefix="/api/v1")
 app.include_router(tags.router, prefix="/api/v1")
 app.include_router(occasions.router, prefix="/api/v1")
 app.include_router(shop_sections.router, prefix="/api/v1")
+
+# recipe photos; StaticFiles refuses a missing folder, so a fresh checkout makes it
+media_dir = get_settings().media_dir
+media_dir.mkdir(parents=True, exist_ok=True)
+app.mount(MEDIA_URL, StaticFiles(directory=media_dir), name="media")

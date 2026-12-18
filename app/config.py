@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from urllib.parse import urlparse
 
 from pydantic import PostgresDsn, SecretStr
@@ -19,6 +20,11 @@ class Settings(BaseSettings):
 
     # accounts that get is_admin on first sign-in; in .env a JSON list: ["a@b.pl"]
     admin_emails: list[str] = []
+
+    # uploaded recipe photos, served at /media. No default: start.sh runs in app/, so a
+    # relative default would put the photos inside app/ on the server, and rsync
+    # --delete in the deploy hook removes every file the repository lacks.
+    media_dir: Path
 
     model_config = SettingsConfigDict(env_file=".env")
 
