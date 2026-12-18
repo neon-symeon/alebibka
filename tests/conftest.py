@@ -4,7 +4,7 @@ The test database address and the fake keys are set earlier, in tests/environmen
 which pytest loads before this file (see [tool.pytest.ini_options] in pyproject.toml).
 """
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
 import pytest
 from fastapi.testclient import TestClient
@@ -13,6 +13,7 @@ from sqlmodel import Session, SQLModel, create_engine
 
 import app.models  # registers every table in SQLModel.metadata
 from app import app
+from app.api.dependencies import get_current_user
 from app.db import get_session
 from app.models import (
     Ingredient,
@@ -81,8 +82,10 @@ def client(session: Session) -> Iterator[TestClient]:
             yield request_session
 
     app.dependency_overrides[get_session] = get_test_session
+
     with TestClient(app) as client:
         yield client
+
     app.dependency_overrides.clear()
 
 
@@ -95,7 +98,41 @@ def user(session: Session) -> User:
     session.add(user)
     session.commit()
     session.refresh(user)
+
     return user
+
+
+@pytest.fixture
+def admin(session: Session) -> User:
+    """A saved admin: may add, change and delete shop sections and occasions."""
+    admin = User(
+        email="admin@example.com",
+        name="Admin",
+        google_sub="google-sub-admin",
+        is_admin=True,
+    )
+    session.add(admin)
+    session.commit()
+    session.refresh(admin)
+
+    return admin
+
+
+@pytest.fixture
+def sign_in_as(client: TestClient) -> Callable[[User], None]:
+    """Sign a user in without Google: get_current_user returns them.
+
+    The override replaces only get_current_user, so get_admin_user, which depends
+    on it, still runs and still answers 403 to a user who is not an admin. Without a
+    call to sign_in_as the real get_current_user runs and answers 401. The client
+    fixture clears every override after the test. Google sign-in itself is tested in
+    test_auth.py.
+    """
+
+    def sign_in(user: User) -> None:
+        app.dependency_overrides[get_current_user] = lambda: user
+
+    return sign_in
 
 
 @pytest.fixture
@@ -113,6 +150,7 @@ def buraki(session: Session, warzywa: ShopSection) -> Ingredient:
     buraki = Ingredient(name="buraki ćwikłowe", section=warzywa)
     session.add(buraki)
     session.commit()
+
     return buraki
 
 
@@ -121,6 +159,7 @@ def czosnek(session: Session, warzywa: ShopSection) -> Ingredient:
     czosnek = Ingredient(name="czosnek", section=warzywa)
     session.add(czosnek)
     session.commit()
+
     return czosnek
 
 
@@ -141,6 +180,7 @@ def zakwas(
     session.add(zakwas)
     session.commit()
     session.refresh(zakwas)
+
     return zakwas
 
 
@@ -167,6 +207,7 @@ def barszcz(session: Session, user: User, buraki: Ingredient, zakwas: Recipe) ->
     session.add(barszcz)
     session.commit()
     session.refresh(barszcz)
+
     return barszcz
 
 
@@ -175,6 +216,7 @@ def wigilia(session: Session) -> Occasion:
     wigilia = Occasion(name="Wigilia", slug="wigilia")
     session.add(wigilia)
     session.commit()
+
     return wigilia
 
 
@@ -183,6 +225,7 @@ def wielkanoc(session: Session) -> Occasion:
     wielkanoc = Occasion(name="Wielkanoc", slug="wielkanoc")
     session.add(wielkanoc)
     session.commit()
+
     return wielkanoc
 
 

@@ -16,3 +16,14 @@ def get_current_user(request: Request, session: SessionDependency) -> User:
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+def get_admin_user(user: CurrentUser) -> User:
+    """The signed-in admin, or 403 for anyone else signed in (401 comes first)."""
+    if not user.is_admin:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Admins only")
+
+    return user
+
+
+AdminUser = Annotated[User, Depends(get_admin_user)]
