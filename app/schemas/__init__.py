@@ -1,6 +1,6 @@
 from .error import ErrorDetail
 from .health import HealthResponse
-from .ingredient import IngredientPublic
+from .ingredient import IngredientCreate, IngredientPublic, IngredientUpdate
 from .occasion import OccasionPublic
 from .recipe import (
     RecipeIngredientPublic,
@@ -15,7 +15,9 @@ from .user import UserPublic
 __all__ = [
     "ErrorDetail",
     "HealthResponse",
+    "IngredientCreate",
     "IngredientPublic",
+    "IngredientUpdate",
     "OccasionPublic",
     "RecipeIngredientPublic",
     "RecipePublic",

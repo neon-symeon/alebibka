@@ -49,7 +49,12 @@ def test_ingredient_shows_its_section(
 
     assert response.status_code == 200
     assert response.json() == [
-        {"id": buraki.id, "name": "buraki ćwikłowe", "section_id": warzywa.id}
+        {
+            "id": buraki.id,
+            "name": "buraki ćwikłowe",
+            "section_id": warzywa.id,
+            "user_id": buraki.user_id,
+        }
     ]
 
 

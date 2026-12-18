@@ -79,6 +79,7 @@ def test_recipe_page_shows_ingredient_lines_in_order(
                 "id": buraki.id,
                 "name": "buraki ćwikłowe",
                 "section_id": buraki.section_id,
+                "user_id": buraki.user_id,
             },
             "sub_recipe": None,
             "quantity": 1500,
@@ -96,21 +97,32 @@ def test_recipe_page_shows_ingredient_lines_in_order(
 
 
 def test_recipe_page_shows_lines_without_amount_unit_or_aisle(
-    client: TestClient, jajecznica: Recipe
+    client: TestClient, jajecznica: Recipe, user: User
 ) -> None:
+    author = saved_id(user)
     response = client.get(f"{URL}/{jajecznica.slug}")
 
     assert response.status_code == 200
     assert response.json()["ingredients"] == [
         {
-            "ingredient": {"id": ANY, "name": "jajka", "section_id": None},
+            "ingredient": {
+                "id": ANY,
+                "name": "jajka",
+                "section_id": None,
+                "user_id": author,
+            },
             "sub_recipe": None,
             "quantity": 3,
             "unit": None,
             "note": None,
         },
         {
-            "ingredient": {"id": ANY, "name": "sól", "section_id": None},
+            "ingredient": {
+                "id": ANY,
+                "name": "sól",
+                "section_id": None,
+                "user_id": author,
+            },
             "sub_recipe": None,
             "quantity": None,
             "unit": None,

@@ -1,10 +1,18 @@
-"""Errors a service raises when the database refuses a change; routers map them."""
+"""Errors a service raises when a change is refused; routers map them to responses."""
 
 from sqlalchemy.exc import IntegrityError
 
 
 class ConflictError(Exception):
     """The change clashes with data already saved: a taken name, a record in use."""
+
+
+class ForbiddenError(Exception):
+    """The signed-in user may not change this record: not its author, not an admin."""
+
+
+class UnknownReferenceError(Exception):
+    """The data points at a record that does not exist, e.g. an unknown shop section."""
 
 
 def constraint_name(error: IntegrityError) -> str | None:

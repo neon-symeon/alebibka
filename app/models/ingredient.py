@@ -34,10 +34,11 @@ class IngredientBase(SQLModel):
 
 
 class Ingredient(IngredientBase, table=True):
-    """Shared by all users: one "buraki" for the whole family.
+    """A product added by one user; only they or an admin may change or delete it.
 
     Names are unique regardless of letter case and spaces, so "Buraki ćwikłowe"
-    cannot sit next to "buraki ćwikłowe".
+    cannot sit next to "buraki ćwikłowe"; another version is a new record under
+    another name ("masło Grześka").
     """
 
     __tablename__ = "ingredients"  # pyright: ignore[reportAssignmentType]
@@ -47,7 +48,7 @@ class Ingredient(IngredientBase, table=True):
 
     id: int | None = Field(default=None, primary_key=True)
 
-    # who added it: only they or an admin may change or delete it
+    # who added it
     user_id: int = Field(foreign_key="users.id", index=True)
 
     section: ShopSection | None = Relationship()
