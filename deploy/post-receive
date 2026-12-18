@@ -17,6 +17,7 @@ unset GIT_DIR
 REPO="$HOME/repo/git/priv/alebibka"
 APP="$HOME/domains/alebibka.pl/app"
 LOGS="$HOME/domains/alebibka.pl/logs"
+TEST_ENV="$HOME/domains/alebibka.pl/.env.test"
 PORT=12001
 
 deploy_main=no
@@ -34,6 +35,8 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 echo "deploy: tests in $WORK_DIR"
 git clone -q -b main "$REPO" "$WORK_DIR" || exit 1
 cd "$WORK_DIR" || exit 1
+# Test database address, kept beside app/ so rsync --delete never removes it.
+cp "$TEST_ENV" .env.test || exit 1
 uv sync --frozen --no-default-groups || exit 1
 if ! uv run --no-sync pytest -q; then
     echo "deploy: tests failed, production unchanged"
@@ -42,7 +45,7 @@ fi
 
 echo "deploy: copying to $APP"
 mkdir -p "$APP" "$LOGS"
-rsync -a --delete --exclude='.git' --exclude='.env' --exclude='.venv' --exclude='.pytest_cache' "$WORK_DIR/" "$APP/"
+rsync -a --delete --exclude='.git' --exclude='.env' --exclude='.env.test' --exclude='.venv' --exclude='.pytest_cache' "$WORK_DIR/" "$APP/"
 cd "$APP" && uv sync --frozen --no-default-groups || exit 1
 
 echo "deploy: database migrations"
