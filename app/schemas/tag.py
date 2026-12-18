@@ -1,5 +1,5 @@
 from ..models import TagBase
-from .error import ErrorDetail
+from .error import Problem
 
 
 class TagCreate(TagBase):
@@ -21,7 +21,7 @@ class TagUpdate(TagBase):
     """PATCH: the name is a tag's only field, so it is required; null is rejected."""
 
 
-class TagConflict(ErrorDetail):
+class TagConflict(Problem):
     """409 when the name is taken in another letter case: the tag already saved.
 
     The front can offer it instead: "bezglutenu" -> use the existing "bezGlutenu".

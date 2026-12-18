@@ -139,6 +139,9 @@ def test_adding_a_taken_name_is_409_with_the_saved_tag(
 
     assert response.status_code == 409
     assert response.json() == {
+        "type": "https://alebibka.pl/api/problems/taken",
+        "title": "Name or address taken",
+        "status": 409,
         "detail": "Tag bezGlutenu already exists.",
         "existing": public(bez_glutenu),
     }
@@ -292,7 +295,10 @@ def test_deleting_a_tag_used_in_a_recipe_is_409_for_its_author_too(
 
     assert response.status_code == 409
     assert response.json() == {
-        "detail": "Tag bezGlutenu is used in a recipe; remove it there first."
+        "type": "https://alebibka.pl/api/problems/in-use",
+        "title": "Record in use",
+        "status": 409,
+        "detail": "Tag bezGlutenu is used in a recipe; remove it there first.",
     }
     assert client.get(f"{URL}/{tag_id}").status_code == 200
 

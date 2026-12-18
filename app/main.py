@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
 from .api import auth, health, ingredients, occasions, recipes, shop_sections, tags
+from .api.problems import install_problem_details
 from .config import get_settings
 
 app = FastAPI(
@@ -17,6 +18,9 @@ app.add_middleware(
     secret_key=get_settings().session_secret.get_secret_value(),
     https_only=get_settings().session_https_only,
 )
+
+# every error as problem details (RFC 9457), also in OpenAPI
+install_problem_details(app)
 
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")

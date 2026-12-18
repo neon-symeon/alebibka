@@ -1,7 +1,6 @@
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Request, Response, status
-from fastapi.responses import JSONResponse
 
 from ..db import SessionDependency
 from ..models import Tag
@@ -15,6 +14,7 @@ from ..services import (
     update_tag,
 )
 from .dependencies import CurrentUser
+from .problems import TAKEN, ProblemError
 from .responses import (
     AUTHOR_RESPONSES,
     SERVICE_ERRORS,
@@ -28,7 +28,7 @@ router = APIRouter(prefix="/tags", tags=["tags"])
 
 NOT_FOUND_RESPONSE = error_response(status.HTTP_404_NOT_FOUND, "Tag not found")
 # a taken name answers with the saved tag (TagConflict); a tag in use, with the
-# plain ErrorDetail: OpenAPI keeps one model per code, so it shows the richer one
+# plain Problem: OpenAPI keeps one model per code, so it shows the richer one
 NAME_TAKEN_RESPONSE: ErrorResponses = {
     status.HTTP_409_CONFLICT: {
         "model": TagConflict,
@@ -47,13 +47,11 @@ def not_found(tag_id: int) -> HTTPException:
     )
 
 
-def name_taken(error: NameTakenError) -> JSONResponse:
+def name_taken(error: NameTakenError) -> ProblemError:
     """409 with the tag already saved, so the front can offer it instead."""
 
-    body = TagConflict(
-        detail=str(error), existing=TagPublic.model_validate(error.existing)
-    )
-    return JSONResponse(status_code=status.HTTP_409_CONFLICT, content=body.model_dump())
+    existing = TagPublic.model_validate(error.existing).model_dump()
+    return ProblemError(status.HTTP_409_CONFLICT, str(error), TAKEN, existing=existing)
 
 
 @router.get("", response_model=list[TagPublic])
@@ -85,13 +83,13 @@ def post_tag(
     data: TagCreate,
     request: Request,
     response: Response,
-) -> Tag | JSONResponse:
+) -> Tag:
     """Add a tag; anyone signed in, who becomes its author."""
 
     try:
         tag = create_tag(session, data, user)
     except NameTakenError as error:
-        return name_taken(error)
+        raise name_taken(error) from error
     except SERVICE_ERRORS as error:
         raise refused(error) from error
 
@@ -109,13 +107,13 @@ def post_tag(
 )
 def patch_tag(
     session: SessionDependency, user: CurrentUser, tag_id: TagId, data: TagUpdate
-) -> Tag | JSONResponse:
+) -> Tag:
     """Rename a tag; its author or an admin."""
 
     try:
         tag = update_tag(session, tag_id, data, user)
     except NameTakenError as error:
-        return name_taken(error)
+        raise name_taken(error) from error
     except SERVICE_ERRORS as error:
         raise refused(error) from error
 

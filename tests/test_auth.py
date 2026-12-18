@@ -78,7 +78,7 @@ def test_failed_google_sign_in_is_401(
     response = client.get("/api/auth/callback?error=access_denied")
 
     assert response.status_code == 401
-    assert response.json() == {"detail": "Google sign-in failed: access_denied"}
+    assert response.json()["detail"] == "Google sign-in failed: access_denied"
 
 
 def test_logout_ends_the_session(

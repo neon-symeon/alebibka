@@ -7,7 +7,7 @@ from fastapi.responses import RedirectResponse
 from ..auth import oauth
 from ..config import get_settings
 from ..db import SessionDependency
-from ..schemas import ErrorDetail, UserPublic
+from ..schemas import Problem, UserPublic
 from ..services import get_or_create_google_user
 from .dependencies import CurrentUser
 
@@ -26,7 +26,7 @@ async def login(request: Request):
 
 @router.get(
     "/callback",
-    responses={status.HTTP_401_UNAUTHORIZED: {"model": ErrorDetail}},
+    responses={status.HTTP_401_UNAUTHORIZED: {"model": Problem}},
 )
 async def callback(request: Request, session: SessionDependency) -> RedirectResponse:
     """Google returns here with a code; exchange it, sign the user in."""
@@ -49,7 +49,7 @@ async def callback(request: Request, session: SessionDependency) -> RedirectResp
     return RedirectResponse(AFTER_SIGN_IN, status_code=status.HTTP_303_SEE_OTHER)
 
 
-@router.get("/me", responses={status.HTTP_401_UNAUTHORIZED: {"model": ErrorDetail}})
+@router.get("/me", responses={status.HTTP_401_UNAUTHORIZED: {"model": Problem}})
 def me(user: CurrentUser) -> UserPublic:
     return UserPublic.model_validate(user, from_attributes=True)
 

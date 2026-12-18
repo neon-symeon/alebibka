@@ -163,7 +163,12 @@ def test_unknown_slug_gives_404(client: TestClient) -> None:
     response = client.get(f"{URL}/pierniczki")
 
     assert response.status_code == 404
-    assert response.json() == {"detail": "Recipe with slug pierniczki not found."}
+    assert response.json() == {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "Recipe with slug pierniczki not found.",
+    }
 
 
 def test_slug_is_case_sensitive(client: TestClient, barszcz: Recipe) -> None:

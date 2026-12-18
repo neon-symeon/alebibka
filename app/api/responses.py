@@ -1,23 +1,33 @@
 """Error responses shared by the routers: their OpenAPI entries and the mapping of
-the services' refusals to status codes."""
+the services' refusals to problems (RFC 9457, app/api/problems.py)."""
 
-from fastapi import HTTPException, status
+from fastapi import status
+from pydantic import BaseModel
 
-from ..schemas import ErrorDetail
+from ..schemas import Problem
 from ..services import (
     ConflictError,
     ForbiddenError,
+    InUseError,
     ReferenceLoopError,
+    TakenError,
     UnknownReferenceError,
 )
+from .problems import (
+    IN_USE,
+    REFERENCE_LOOP,
+    TAKEN,
+    UNKNOWN_REFERENCE,
+    ProblemError,
+)
 
-ErrorResponses = dict[int | str, dict[str, type[ErrorDetail] | str]]
+ErrorResponses = dict[int | str, dict[str, type[BaseModel] | str]]
 
 
 def error_response(code: int, description: str) -> ErrorResponses:
-    """One OpenAPI entry: the status code with ErrorDetail's shape."""
+    """One OpenAPI entry: the status code with Problem's shape."""
 
-    return {code: {"model": ErrorDetail, "description": description}}
+    return {code: {"model": Problem, "description": description}}
 
 
 SIGNED_IN_RESPONSE = error_response(status.HTTP_401_UNAUTHORIZED, "Not signed in")
@@ -37,18 +47,25 @@ SERVICE_ERRORS = (
 )
 
 
-def refused(error: Exception) -> HTTPException:
-    """The service's refusal as a response: 403, 409 or 422.
+def refused(error: Exception) -> ProblemError:
+    """The service's refusal as a problem: 403, 409 or 422, with its type.
 
-    422 for an unknown record or one pointing at itself. The 422 is left out of the
-    routers' responses: it would replace the validation errors' schema in OpenAPI.
+    The 422s share the validation errors' entry in OpenAPI (app/api/problems.py);
+    their type tells an unknown record from a loop.
     """
 
     match error:
         case ForbiddenError():
-            code = status.HTTP_403_FORBIDDEN
+            return ProblemError(status.HTTP_403_FORBIDDEN, str(error))
+        case TakenError():
+            return ProblemError(status.HTTP_409_CONFLICT, str(error), TAKEN)
+        case InUseError():
+            return ProblemError(status.HTTP_409_CONFLICT, str(error), IN_USE)
         case ConflictError():
-            code = status.HTTP_409_CONFLICT
+            return ProblemError(status.HTTP_409_CONFLICT, str(error))
+        case ReferenceLoopError():
+            code = status.HTTP_422_UNPROCESSABLE_CONTENT
+            return ProblemError(code, str(error), REFERENCE_LOOP)
         case _:
             code = status.HTTP_422_UNPROCESSABLE_CONTENT
-    return HTTPException(status_code=code, detail=str(error))
+            return ProblemError(code, str(error), UNKNOWN_REFERENCE)

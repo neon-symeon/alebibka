@@ -1,4 +1,4 @@
-from .error import ErrorDetail
+from .error import InvalidField, Problem, ValidationProblem
 from .health import HealthResponse
 from .ingredient import IngredientCreate, IngredientPublic, IngredientUpdate
 from .occasion import (
@@ -21,15 +21,16 @@ from .tag import TagConflict, TagCreate, TagPublic, TagUpdate
 from .user import UserPublic
 
 __all__ = [
-    "ErrorDetail",
     "HealthResponse",
     "IngredientCreate",
     "IngredientPublic",
     "IngredientUpdate",
+    "InvalidField",
     "OccasionCreate",
     "OccasionMerge",
     "OccasionPublic",
     "OccasionUpdate",
+    "Problem",
     "RecipeCreate",
     "RecipeIngredientPublic",
     "RecipeLineIn",
@@ -45,4 +46,5 @@ __all__ = [
     "TagPublic",
     "TagUpdate",
     "UserPublic",
+    "ValidationProblem",
 ]
