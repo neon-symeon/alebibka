@@ -1,14 +1,15 @@
 from .error import ErrorDetail
 from .health import HealthResponse
+from .ingredient import IngredientPublic
+from .occasion import OccasionPublic
 from .recipe import (
-    IngredientPublic,
-    OccasionPublic,
     RecipeIngredientPublic,
     RecipePublic,
     RecipePublicWithIngredients,
     SubRecipePublic,
-    TagPublic,
 )
+from .shop_section import ShopSectionPublic
+from .tag import TagPublic
 from .user import UserPublic
 
 __all__ = [
@@ -19,6 +20,7 @@ __all__ = [
     "RecipeIngredientPublic",
     "RecipePublic",
     "RecipePublicWithIngredients",
+    "ShopSectionPublic",
     "SubRecipePublic",
     "TagPublic",
     "UserPublic",

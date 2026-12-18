@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
-from .api import auth, health, recipes
+from .api import auth, health, ingredients, occasions, recipes, shop_sections, tags
 from .config import get_settings
 
 app = FastAPI(
@@ -21,3 +21,7 @@ app.add_middleware(
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(recipes.router, prefix="/api/v1")
+app.include_router(ingredients.router, prefix="/api/v1")
+app.include_router(tags.router, prefix="/api/v1")
+app.include_router(occasions.router, prefix="/api/v1")
+app.include_router(shop_sections.router, prefix="/api/v1")
