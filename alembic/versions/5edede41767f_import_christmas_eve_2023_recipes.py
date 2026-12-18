@@ -78,6 +78,36 @@ def load() -> dict:
     return json.loads(DATA.read_text(encoding="utf-8"))
 
 
+def id_of(ids: dict[str, int], name: str | None) -> int | None:
+    """The id for a name; no name (null) means "none", an unknown name is an error."""
+    return ids[name] if name else None
+
+
+def unknown_names(
+    data: dict, section_names: set[str], ingredient_names: set[str]
+) -> list[str]:
+    """Every name in the data that points at nothing, so one run reports all typos."""
+    ingredient_names = ingredient_names | {item["name"] for item in data["ingredients"]}
+    recipe_slugs = {recipe["slug"] for recipe in data["recipes"]}
+    problems = [
+        f"ingredient {item['name']!r}: unknown shop section {item['section']!r}"
+        for item in data["ingredients"]
+        if item["section"] and item["section"] not in section_names
+    ]
+    for recipe in data["recipes"]:
+        for line in recipe["lines"]:
+            ingredient, sub_recipe = line.get("ingredient"), line.get("sub_recipe")
+            if ingredient and ingredient not in ingredient_names:
+                problems.append(
+                    f"recipe {recipe['slug']!r}: unknown ingredient {ingredient!r}"
+                )
+            if sub_recipe and sub_recipe not in recipe_slugs:
+                problems.append(
+                    f"recipe {recipe['slug']!r}: unknown sub-recipe {sub_recipe!r}"
+                )
+    return problems
+
+
 def upgrade() -> None:
     bind = op.get_bind()
     data = load()
@@ -100,16 +130,28 @@ def upgrade() -> None:
         )
     }
 
-    # ingredients: reuse an existing one with the same name, add the rest
     ingredient_ids = {
         name: id_
         for name, id_ in bind.execute(sa.select(ingredients.c.name, ingredients.c.id))
     }
+
+    # check every name before the first insert
+    problems = unknown_names(data, set(section_ids), set(ingredient_ids))
+    if wigilia_id is None:
+        problems.append("occasion 'wigilia' is missing")
+    if problems:
+        raise RuntimeError(
+            f"{DATA.name} does not match the database:\n" + "\n".join(problems)
+        )
+
+    # ingredients: reuse an existing one with the same name, add the rest
     for item in data["ingredients"]:
         if item["name"] not in ingredient_ids:
             ingredient_ids[item["name"]] = bind.scalar(
                 sa.insert(ingredients)
-                .values(name=item["name"], section_id=section_ids.get(item["section"]))
+                .values(
+                    name=item["name"], section_id=id_of(section_ids, item["section"])
+                )
                 .returning(ingredients.c.id)
             )
 
@@ -131,8 +173,8 @@ def upgrade() -> None:
             [
                 {
                     "recipe_id": recipe_id,
-                    "ingredient_id": ingredient_ids.get(line.get("ingredient")),
-                    "sub_recipe_id": recipe_ids.get(line.get("sub_recipe")),
+                    "ingredient_id": id_of(ingredient_ids, line.get("ingredient")),
+                    "sub_recipe_id": id_of(recipe_ids, line.get("sub_recipe")),
                     "quantity": line["quantity"],
                     "unit": line["unit"],
                     "position": line["position"],
