@@ -6,7 +6,10 @@
 .venv/
 __pycache__/
 .pytest_cache/
+
+# Pytest
 .coverage
+htmlcov/
 
 # frontend
 node_modules/
