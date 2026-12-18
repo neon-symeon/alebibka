@@ -4,11 +4,8 @@ from fastapi import APIRouter, HTTPException, Path, Request, Response, status
 
 from ..db import SessionDependency
 from ..models import Ingredient
-from ..schemas import ErrorDetail, IngredientCreate, IngredientPublic, IngredientUpdate
+from ..schemas import IngredientCreate, IngredientPublic, IngredientUpdate
 from ..services import (
-    ConflictError,
-    ForbiddenError,
-    UnknownReferenceError,
     create_ingredient,
     delete_ingredient,
     read_ingredient,
@@ -16,32 +13,20 @@ from ..services import (
     update_ingredient,
 )
 from .dependencies import CurrentUser
+from .responses import (
+    AUTHOR_RESPONSES,
+    SERVICE_ERRORS,
+    SIGNED_IN_RESPONSE,
+    error_response,
+    refused,
+)
 
 router = APIRouter(prefix="/ingredients", tags=["ingredients"])
 
-ErrorResponses = dict[int | str, dict[str, type[ErrorDetail] | str]]
-
-NOT_FOUND_RESPONSE: ErrorResponses = {
-    status.HTTP_404_NOT_FOUND: {
-        "model": ErrorDetail,
-        "description": "Ingredient not found",
-    }
-}
-SIGNED_IN_RESPONSE: ErrorResponses = {
-    status.HTTP_401_UNAUTHORIZED: {"model": ErrorDetail, "description": "Not signed in"}
-}
-AUTHOR_RESPONSES: ErrorResponses = SIGNED_IN_RESPONSE | {
-    status.HTTP_403_FORBIDDEN: {
-        "model": ErrorDetail,
-        "description": "Neither the author nor an admin",
-    }
-}
-CONFLICT_RESPONSE: ErrorResponses = {
-    status.HTTP_409_CONFLICT: {
-        "model": ErrorDetail,
-        "description": "Name taken, or a recipe uses the ingredient",
-    }
-}
+NOT_FOUND_RESPONSE = error_response(status.HTTP_404_NOT_FOUND, "Ingredient not found")
+CONFLICT_RESPONSE = error_response(
+    status.HTTP_409_CONFLICT, "Name taken, or a recipe uses the ingredient"
+)
 
 IngredientId = Annotated[int, Path(description="Ingredient id", ge=1)]
 
@@ -51,22 +36,6 @@ def not_found(ingredient_id: int) -> HTTPException:
         status_code=status.HTTP_404_NOT_FOUND,
         detail=f"Ingredient with id {ingredient_id} not found.",
     )
-
-
-def refused(error: Exception) -> HTTPException:
-    """The service's refusal as a response: 403, 409, or 422 for an unknown section."""
-
-    match error:
-        case ForbiddenError():
-            code = status.HTTP_403_FORBIDDEN
-        case ConflictError():
-            code = status.HTTP_409_CONFLICT
-        case _:
-            code = status.HTTP_422_UNPROCESSABLE_CONTENT
-    return HTTPException(status_code=code, detail=str(error))
-
-
-SERVICE_ERRORS = (ForbiddenError, ConflictError, UnknownReferenceError)
 
 
 @router.get("", response_model=list[IngredientPublic])
