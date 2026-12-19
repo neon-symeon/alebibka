@@ -1,6 +1,8 @@
-import { Search } from 'lucide-react'
+import { LogOut, Search } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 
+import { api } from '@/api/client'
+import { useApi } from '@/api/use-api'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
@@ -33,10 +35,42 @@ export function SiteHeader() {
             onChange={(event) => search(event.target.value)}
           />
         </div>
-        <Button asChild variant="outline" className="rounded-full">
-          <a href="/api/auth/login">Zaloguj</a>
-        </Button>
+        <Account />
       </div>
     </header>
+  )
+}
+
+// Signed in: the first letter of the name and a sign-out button; otherwise "Zaloguj".
+// Google brings the browser back to the home page, which asks /me again.
+function Account() {
+  const me = useApi('me', () => api.GET('/api/auth/me'))
+
+  async function signOut() {
+    await api.POST('/api/auth/logout')
+    window.location.assign('/') // a fresh start: nothing of the session stays in memory
+  }
+
+  if (me.loading) return <div className="size-9 shrink-0" aria-hidden />
+  if (!me.data) {
+    return (
+      <Button asChild variant="outline" className="rounded-full">
+        <a href="/api/auth/login">Zaloguj</a>
+      </Button>
+    )
+  }
+  return (
+    <div className="flex shrink-0 items-center gap-1">
+      <span
+        title={me.data.name}
+        className="flex size-9 items-center justify-center rounded-full bg-primary font-heading font-semibold text-primary-foreground"
+      >
+        {me.data.name.charAt(0).toUpperCase()}
+      </span>
+      <Button variant="ghost" className="rounded-full" onClick={signOut} aria-label="Wyloguj">
+        <LogOut />
+        <span className="hidden sm:inline">Wyloguj</span>
+      </Button>
+    </div>
   )
 }
