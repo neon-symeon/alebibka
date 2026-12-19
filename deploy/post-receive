@@ -1,6 +1,7 @@
 #!/bin/sh
 # Deploy hook for the bare repo ~/repo/git/priv/alebibka on MyDevil (s94).
 # Runs after every push; deploys only when main was pushed and the tests pass.
+# The repository has backend/ and frontend/; only backend/ is copied to $APP.
 # Install: scp deploy/post-receive mydev:repo/git/priv/alebibka/hooks/post-receive
 
 export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -34,7 +35,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 
 echo "deploy: tests in $WORK_DIR"
 git clone -q -b main "$REPO" "$WORK_DIR" || exit 1
-cd "$WORK_DIR" || exit 1
+cd "$WORK_DIR/backend" || exit 1
 # Test database address, kept beside app/ so rsync --delete never removes it.
 cp "$TEST_ENV" .env.test || exit 1
 uv sync --frozen --no-default-groups || exit 1
@@ -45,7 +46,7 @@ fi
 
 echo "deploy: copying to $APP"
 mkdir -p "$APP" "$LOGS"
-rsync -a --delete --exclude='.git' --exclude='.env' --exclude='.env.test' --exclude='.venv' --exclude='.pytest_cache' "$WORK_DIR/" "$APP/"
+rsync -a --delete --exclude='.env' --exclude='.env.test' --exclude='.venv' --exclude='.pytest_cache' "$WORK_DIR/backend/" "$APP/"
 cd "$APP" && uv sync --frozen --no-default-groups || exit 1
 
 echo "deploy: database migrations"

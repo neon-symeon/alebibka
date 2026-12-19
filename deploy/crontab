@@ -1,5 +1,5 @@
 # Crontab for the MyDevil account neon-symeon (s94).
-# Replaces the whole crontab: crontab ~/domains/alebibka.pl/app/deploy/crontab
+# Replaces the whole crontab; from the local repository: ssh mydev crontab - < deploy/crontab
 SHELL=/bin/sh
 PATH=/usr/local/bin:/usr/bin:/bin
 

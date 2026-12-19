@@ -19,10 +19,10 @@ from sqlalchemy import make_url
 
 
 class TestDatabaseSettings(BaseSettings):
-    """TEST_DATABASE_URL from the environment, else from .env.test in the project root.
+    """TEST_DATABASE_URL from the environment, else from .env.test in backend/.
 
     The path is fixed relative to this file, so pytest may start from any folder; the
-    server hook copies .env.test into its clone of the repository.
+    server hook copies .env.test into backend/ of its clone of the repository.
     """
 
     test_database_url: PostgresDsn
