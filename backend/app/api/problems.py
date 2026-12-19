@@ -44,8 +44,9 @@ TITLES = {
 
 # RFC 9110 §15.5.2: a 401 MUST carry WWW-Authenticate with a challenge. Sign-in is a
 # session cookie set after Google, for which no standard scheme exists, so the
-# challenge names our own: "Cookie" with the realm.
-WWW_AUTHENTICATE = 'Cookie realm="aleBibka"'
+# challenge names our own: "Cookie" with the realm. A personal token (agents) is a
+# standard Bearer, so both challenges are listed.
+WWW_AUTHENTICATE = 'Cookie realm="aleBibka", Bearer realm="aleBibka"'
 
 
 class ProblemError(HTTPException):

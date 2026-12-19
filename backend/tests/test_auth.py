@@ -8,6 +8,7 @@ from sqlmodel import Session, select
 
 from app.auth import oauth
 from app.models import User
+from app.services.api_token import create_personal_token
 
 OLA = {"sub": "google-sub-ola", "email": "ola@example.com", "name": "Ola"}
 ADMIN = {"sub": "google-sub-admin", "email": "Admin@example.com", "name": "Admin"}
@@ -113,3 +114,65 @@ def test_inactive_user_is_signed_out(
     session.commit()
 
     assert client.get("/api/auth/me").status_code == 401
+
+
+def test_personal_token_signs_in_the_rest_api(
+    client: TestClient, session: Session, user: User
+) -> None:
+    secret = create_personal_token(session, user, "agent")[1]
+
+    response = client.get("/api/auth/me", headers={"Authorization": f"Bearer {secret}"})
+
+    assert response.status_code == 200
+    assert response.json()["email"] == user.email
+
+
+def test_wrong_token_is_401_even_with_a_valid_cookie(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sign_in(client, monkeypatch, OLA)
+
+    response = client.get("/api/auth/me", headers={"Authorization": "Bearer abp_wrong"})
+
+    assert response.status_code == 401
+
+
+def test_bearer_scheme_in_any_letter_case_signs_in(
+    client: TestClient, session: Session, user: User
+) -> None:
+    """RFC 9110: the name of the scheme is not case sensitive."""
+    secret = create_personal_token(session, user, "agent")[1]
+
+    response = client.get("/api/auth/me", headers={"Authorization": f"bearer {secret}"})
+
+    assert response.status_code == 200
+
+
+def test_another_scheme_leaves_the_decision_to_the_cookie(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A proxy in front of a test server may add Basic; it must not sign anyone out."""
+    sign_in(client, monkeypatch, OLA)
+
+    response = client.get("/api/auth/me", headers={"Authorization": "Basic dTpw"})
+
+    assert response.status_code == 200
+
+
+def test_a_rejected_token_names_both_ways_to_sign_in(client: TestClient) -> None:
+    response = client.get("/api/auth/me", headers={"Authorization": "Bearer abp_x"})
+
+    assert response.status_code == 401
+    assert "Bearer" in response.headers["www-authenticate"]
+
+
+@pytest.mark.parametrize("header", ["Bearer", "Bearer ", "bearer"])
+def test_a_bearer_header_without_a_token_is_401_even_with_a_cookie(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, header: str
+) -> None:
+    """ "Bearer ${TOKEN}" with TOKEN unset must not fall back to the cookie."""
+    sign_in(client, monkeypatch, OLA)
+
+    response = client.get("/api/auth/me", headers={"Authorization": header})
+
+    assert response.status_code == 401

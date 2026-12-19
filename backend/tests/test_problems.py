@@ -37,7 +37,9 @@ def test_401_names_the_cookie_challenge(client: TestClient) -> None:
     response = client.post("/api/v1/recipes", json={"title": "Kutia"})
 
     assert response.status_code == 401
-    assert response.headers["www-authenticate"] == 'Cookie realm="aleBibka"'
+    assert response.headers["www-authenticate"] == (
+        'Cookie realm="aleBibka", Bearer realm="aleBibka"'
+    )
     assert response.json() == {
         "type": "about:blank",
         "title": "Unauthorized",
