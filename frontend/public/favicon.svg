@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="232 232 560 560" width="560" height="560">
+  <title>Modułowa Misa — Sygnet</title>
+  <g id="modulowa-misa-sygnet">
+    
+    <path d="M 264 512 A 248 232 0 0 0 760 512 Z" fill="#1E352F" />
+    
+    <rect x="-45" y="-45" width="90" height="90" rx="16" ry="16" fill="#D95D39" transform="translate(333, 420) rotate(-31)" />
+    
+    <rect x="-45" y="-45" width="90" height="90" rx="16" ry="16" fill="#1E352F" transform="translate(441.5, 331.5) rotate(-20)" />
+    
+    <rect x="-45" y="-45" width="90" height="90" rx="16" ry="16" fill="#1E352F" transform="translate(582.5, 331.5) rotate(20)" />
+    
+    <rect x="-45" y="-45" width="90" height="90" rx="16" ry="16" fill="#D95D39" transform="translate(691, 420) rotate(31)" />
+  </g>
+</svg>
