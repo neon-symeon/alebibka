@@ -5,6 +5,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from .api import auth, health, ingredients, occasions, recipes, shop_sections, tags
 from .api.problems import install_problem_details
 from .config import get_settings
+from .frontend import install_frontend
 from .services.media import MEDIA_URL
 
 app = FastAPI(
@@ -36,3 +37,6 @@ app.include_router(shop_sections.router, prefix="/api/v1")
 media_dir = get_settings().media_dir
 media_dir.mkdir(parents=True, exist_ok=True)
 app.mount(MEDIA_URL, StaticFiles(directory=media_dir), name="media")
+
+# the React build at /, after every API route and /media
+install_frontend(app, get_settings().frontend_dir)

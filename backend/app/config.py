@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     # --delete in the deploy hook removes every file the repository lacks.
     media_dir: Path
 
+    # the built frontend (frontend/dist), served at /; unset, the app serves the API
+    # alone, as in tests and local work with the Vite dev server
+    frontend_dir: Path | None = None
+
     model_config = SettingsConfigDict(env_file=".env")
 
     @property
