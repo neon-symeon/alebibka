@@ -13,8 +13,8 @@ from .dependencies import CurrentUser
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-# where the browser lands after signing in; the front will take this over
-AFTER_SIGN_IN = "/api/auth/me"
+# where the browser lands after signing in: the home page, which asks /me who it is
+AFTER_SIGN_IN = "/"
 
 
 @router.get("/login")

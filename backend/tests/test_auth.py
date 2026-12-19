@@ -16,13 +16,27 @@ ADMIN = {"sub": "google-sub-admin", "email": "Admin@example.com", "name": "Admin
 def sign_in(
     client: TestClient, monkeypatch: pytest.MonkeyPatch, userinfo: dict
 ) -> httpx2.Response:
-    """Come back from Google as this person; follows the redirect to /me."""
+    """Come back from Google as this person; returns what /me says afterwards."""
 
     async def google_says(request) -> dict:
         return {"userinfo": userinfo}
 
     monkeypatch.setattr(oauth.google, "authorize_access_token", google_says)
-    return client.get("/api/auth/callback?code=x&state=y")
+    client.get("/api/auth/callback?code=x&state=y", follow_redirects=False)
+    return client.get("/api/auth/me")
+
+
+def test_sign_in_returns_to_the_home_page(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def google_says(request) -> dict:
+        return {"userinfo": OLA}
+
+    monkeypatch.setattr(oauth.google, "authorize_access_token", google_says)
+    response = client.get("/api/auth/callback?code=x&state=y", follow_redirects=False)
+
+    assert response.status_code == 303
+    assert response.headers["location"] == "/"
 
 
 def test_me_without_signing_in_is_401(client: TestClient) -> None:
