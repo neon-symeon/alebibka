@@ -1,4 +1,5 @@
 # Table models (SQLModel, table=True). Alembic imports this package to see every table.
+from .api_token import ApiToken, ApiTokenBase
 from .ingredient import Ingredient, IngredientBase
 from .links import RecipeIngredient, RecipeOccasion, RecipeTag
 from .occasion import Occasion, OccasionBase
@@ -8,6 +9,8 @@ from .tag import Tag, TagBase
 from .user import User, UserBase
 
 __all__ = [
+    "ApiToken",
+    "ApiTokenBase",
     "Ingredient",
     "IngredientBase",
     "Occasion",
