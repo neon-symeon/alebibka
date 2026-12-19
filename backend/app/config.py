@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlparse
 
-from pydantic import PostgresDsn, SecretStr
+from pydantic import AnyHttpUrl, PostgresDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -30,7 +30,20 @@ class Settings(BaseSettings):
     # alone, as in tests and local work with the Vite dev server
     frontend_dir: Path | None = None
 
+    # the address of this app as users reach it: https://alebibka.pl on the server.
+    # The MCP server names itself with it, and takes its host as the one it accepts.
+    # No default, on purpose: a localhost address would reach outside clients, and a
+    # required field would stop the app at start until the server's .env has it (a
+    # new field goes first as code, then as a line in .env). Unset, the MCP server
+    # stays off and answers 503; the REST API is not touched.
+    public_url: AnyHttpUrl | None = None
+
     model_config = SettingsConfigDict(env_file=".env")
+
+    @property
+    def public_base(self) -> str | None:
+        """public_url without the trailing slash, or None when it is not set."""
+        return str(self.public_url).rstrip("/") if self.public_url else None
 
     @property
     def database_url_info(self) -> str:

@@ -64,4 +64,5 @@ os.environ.update(
     SESSION_HTTPS_ONLY="false",
     ADMIN_EMAILS='["admin@example.com"]',
     MEDIA_DIR=MEDIA_DIR,
+    PUBLIC_URL="http://localhost",
 )
