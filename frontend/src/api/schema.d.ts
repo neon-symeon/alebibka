@@ -431,7 +431,6 @@ export interface components {
             /**
              * Alt
              * @description What the photo shows; empty: the title stands in
-             * @example Barszcz w białej filiżance, obok uszka
              */
             alt?: string | null;
         };

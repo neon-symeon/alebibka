@@ -63,10 +63,7 @@ PhotoAlt = Annotated[
     Annotated[str, StringConstraints(max_length=255)] | None,
     BeforeValidator(blank_to_none),
     BeforeValidator(to_nfc),
-    Form(
-        description="What the photo shows; empty: the title stands in",
-        examples=["Barszcz w białej filiżance, obok uszka"],
-    ),
+    Form(description="What the photo shows; empty: the title stands in"),
 ]
 
 RecipeSlug = Annotated[
