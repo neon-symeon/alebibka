@@ -24,4 +24,6 @@ CLAUDE.md
 
 # editor
 .vscode/
+
+# mcp sever auth
 .mcp.json
