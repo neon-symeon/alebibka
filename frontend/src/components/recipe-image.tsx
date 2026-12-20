@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 type Props = { src?: string | null; alt?: string | null; className?: string }
 
-// No recipe has a photo yet, so the placeholder has to look good on its own.
+// A recipe without a photo gets a placeholder that has to look good on its own.
 export function RecipeImage({ src, alt, className }: Props) {
   if (src) {
     return <img src={src} alt={alt ?? ''} loading="lazy" className={cn('object-cover', className)} />

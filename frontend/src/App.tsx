@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router'
 
 import { SiteHeader } from '@/components/site-header'
 import { RecipeList } from '@/pages/recipe-list'
+import { RecipeEditPage } from '@/pages/recipe-edit-page'
 import { RecipePage } from '@/pages/recipe-page'
 
 // Pages by address; /przepisy/<slug>/ is also served by FastAPI for Google (docs: seo).
@@ -23,6 +24,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<RecipeList />} />
           <Route path="/przepisy/:slug" element={<RecipePage />} />
+          <Route path="/przepisy/:slug/edytuj" element={<RecipeEditPage />} />
           <Route path="*" element={<p className="py-16 text-center">Nie ma takiej strony.</p>} />
         </Routes>
       </main>

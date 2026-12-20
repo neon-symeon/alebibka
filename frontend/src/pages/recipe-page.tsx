@@ -1,4 +1,4 @@
-import { Check, Clock, Minus, Plus, Share2 } from 'lucide-react'
+import { Check, Clock, Minus, Pencil, Plus, Share2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 
@@ -27,6 +27,8 @@ export function RecipePage() {
 type Recipe = components['schemas']['RecipePublicWithIngredients']
 
 function RecipeView({ recipe }: { recipe: Recipe }) {
+  const me = useApi('me', () => api.GET('/api/auth/me'))
+  const canEdit = Boolean(me.data && (me.data.is_admin || me.data.id === recipe.user_id))
   const baseServings = recipe.servings ?? 1
   const [servings, setServings] = useState(baseServings)
   const [ticked, setTicked] = useState<Set<number>>(new Set())
@@ -155,6 +157,17 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
           )}
         </section>
       </div>
+
+      {/* a bridge from reading to changing: the author and admin only, at the end of the page */}
+      {canEdit && (
+        <div className="border-t pt-4">
+          <Button asChild variant="ghost" className="min-h-11 rounded-full px-4 text-muted-foreground">
+            <Link to={`/przepisy/${recipe.slug}/edytuj`}>
+              <Pencil /> Edytuj przepis
+            </Link>
+          </Button>
+        </div>
+      )}
     </article>
   )
 }
