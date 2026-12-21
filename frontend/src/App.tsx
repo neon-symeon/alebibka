@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 
 import { SiteHeader } from '@/components/site-header'
+import { ConnectAgentPage } from '@/pages/connect-agent'
 import { RecipeList } from '@/pages/recipe-list'
 import { RecipeEditPage } from '@/pages/recipe-edit-page'
 import { RecipePage } from '@/pages/recipe-page'
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/" element={<RecipeList />} />
           <Route path="/przepisy/:slug" element={<RecipePage />} />
           <Route path="/przepisy/:slug/edytuj" element={<RecipeEditPage />} />
+          <Route path="/polacz-agenta" element={<ConnectAgentPage />} />
           <Route path="*" element={<p className="py-16 text-center">Nie ma takiej strony.</p>} />
         </Routes>
       </main>

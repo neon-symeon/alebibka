@@ -17,12 +17,14 @@ def hash_token(secret: str) -> str:
     return hashlib.sha256(secret.encode()).hexdigest()
 
 
-def create_personal_token(
+def create_token(
     session: Session,
     user: User,
     name: str,
     *,
-    days: int | None = PERSONAL_TOKEN_DAYS,
+    kind: str,
+    days: int | None,
+    oauth_client_id: str | None = None,
     now: dt.datetime | None = None,
 ) -> tuple[ApiToken, str]:
     """A new token for the user and its secret, which exists only in this result.
@@ -37,7 +39,8 @@ def create_personal_token(
             "name": name,
             "user_id": user.id,
             "token_hash": hash_token(secret),
-            "kind": PERSONAL,
+            "kind": kind,
+            "oauth_client_id": oauth_client_id,
             "created_at": now,
             "expires_at": now + dt.timedelta(days=days) if days is not None else None,
         }
@@ -46,6 +49,18 @@ def create_personal_token(
     session.commit()
     session.refresh(token)
     return token, secret
+
+
+def create_personal_token(
+    session: Session,
+    user: User,
+    name: str,
+    *,
+    days: int | None = PERSONAL_TOKEN_DAYS,
+    now: dt.datetime | None = None,
+) -> tuple[ApiToken, str]:
+    """A token made by hand on the site; days=None means it never expires."""
+    return create_token(session, user, name, kind=PERSONAL, days=days, now=now)
 
 
 def list_tokens(session: Session, user: User) -> list[ApiToken]:

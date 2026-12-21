@@ -11,6 +11,7 @@ from .api.problems import install_problem_details
 from .config import get_settings
 from .frontend import install_frontend
 from .mcpServer import gateway
+from .mcpServer.oauth import oauth_routes
 from .services.media import MEDIA_URL
 
 
@@ -52,6 +53,11 @@ app.include_router(shop_sections.router, prefix="/api/v1")
 # redirected loses its body in some clients
 app.router.routes.append(Route("/mcp", gateway))
 app.router.routes.append(Route("/mcp/", gateway))
+# the OAuth routes agents use to get a token; they belong to the main app, because the
+# gateway hands the MCP app nothing but /mcp
+_public_url = get_settings().public_url
+if _public_url is not None:
+    app.router.routes.extend(oauth_routes(_public_url))
 
 # recipe photos; StaticFiles refuses a missing folder, so a fresh checkout makes it
 media_dir = get_settings().media_dir

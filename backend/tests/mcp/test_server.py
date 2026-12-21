@@ -111,3 +111,19 @@ def test_without_public_url_the_mcp_server_is_off_and_the_api_works(
     with TestClient(app) as client:
         assert client.post("/mcp", json={}).status_code == 503
         assert client.get("/api/health").status_code == 200
+
+
+def test_initialize_describes_the_server(mcp: TestClient, secret: str) -> None:
+    params = {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {"name": "test", "version": "1"},
+    }
+    result = result_of(rpc(mcp, "initialize", params, secret))
+
+    info = result["serverInfo"]
+    assert info["title"] == "aleBibka"
+    assert info["websiteUrl"] == "http://localhost"
+    assert info["version"] == "0.1.0"
+    assert info["icons"][0]["src"] == "http://localhost/favicon.svg"
+    assert "get_ingredients" in result["instructions"]

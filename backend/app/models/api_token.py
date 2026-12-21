@@ -26,6 +26,13 @@ class ApiToken(ApiTokenBase, table=True):
 
     # "personal": made by hand on the site; "oauth": issued by the MCP sign-in flow
     kind: str = Field(default=PERSONAL, max_length=20)
+    # the agent that signed in, for "oauth" tokens; deleting the client deletes them
+    oauth_client_id: str | None = Field(
+        default=None,
+        foreign_key="oauth_clients.client_id",
+        index=True,
+        ondelete="CASCADE",
+    )
     created_at: dt.datetime = Field(default_factory=utc_now)  # aware, UTC
     expires_at: dt.datetime | None = None  # None: never
     last_used_at: dt.datetime | None = None

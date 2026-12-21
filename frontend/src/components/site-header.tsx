@@ -1,4 +1,4 @@
-import { LogOut, Search } from 'lucide-react'
+import { Bot, LogOut, Search } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 
 import { api } from '@/api/client'
@@ -67,6 +67,11 @@ function Account() {
       >
         {me.data.name.charAt(0).toUpperCase()}
       </span>
+      <Button asChild variant="ghost" className="rounded-full" aria-label="Połącz agenta">
+        <Link to="/polacz-agenta">
+          <Bot />
+        </Link>
+      </Button>
       <Button variant="ghost" className="rounded-full" onClick={signOut} aria-label="Wyloguj">
         <LogOut />
         <span className="hidden sm:inline">Wyloguj</span>

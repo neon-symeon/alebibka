@@ -1,3 +1,4 @@
+from .agent_request import AgentRequestAnswer, AgentRequestPublic
 from .error import InvalidField, Problem, ValidationProblem
 from .health import HealthResponse
 from .ingredient import IngredientCreate, IngredientPublic, IngredientUpdate
@@ -21,6 +22,8 @@ from .tag import TagConflict, TagCreate, TagPublic, TagUpdate
 from .user import UserPublic
 
 __all__ = [
+    "AgentRequestAnswer",
+    "AgentRequestPublic",
     "HealthResponse",
     "IngredientCreate",
     "IngredientPublic",

@@ -8,12 +8,15 @@ are the ones of the REST API.
 
 import contextlib
 import logging
+import tomllib
 from collections.abc import AsyncGenerator
+from pathlib import Path
 
 from fastapi import FastAPI
 from mcp.server import MCPServer
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import Icon
 from pydantic import AnyHttpUrl
 from starlette.responses import PlainTextResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
@@ -24,9 +27,25 @@ from .auth import SCOPE, PersonalTokenVerifier
 
 logger = logging.getLogger(__name__)
 
-INSTRUCTIONS = (
-    "aleBibka: Polish recipes. Each tool mirrors an endpoint of the REST API."
-)
+PYPROJECT = Path(__file__).resolve().parents[2] / "pyproject.toml"
+
+
+def server_version() -> str:
+    """The version from pyproject.toml; the project is not an installed package, so
+    importlib.metadata does not know it. The deploy copies backend/ whole."""
+    return tomllib.loads(PYPROJECT.read_text())["project"]["version"]
+
+
+INSTRUCTIONS = """\
+aleBibka stores Polish recipes. Each tool mirrors an endpoint of the REST API and \
+works on the content of the signed-in user.
+
+- The content is in Polish: write recipes, tags and other names in Polish.
+- Before create_recipe, call get_ingredients and add the missing ingredients first.
+- Ask the user before you delete or merge anything: it cannot be undone.
+- The user changes only their own content; occasions and shop sections are the \
+admin's.
+"""
 
 
 def allowed_hosts(public_url: AnyHttpUrl) -> list[str]:
@@ -38,14 +57,24 @@ def allowed_hosts(public_url: AnyHttpUrl) -> list[str]:
 
 def build_server(public_url: AnyHttpUrl) -> MCPServer:
     """A new server with its tools; a session manager runs only once per server."""
+    site = str(public_url).rstrip("/")
     server = MCPServer(
         "aleBibka",
+        title="aleBibka",
+        website_url=site,
+        version=server_version(),
+        icons=[
+            Icon(src=f"{site}/favicon.svg", mime_type="image/svg+xml", sizes=["any"])
+        ],
         instructions=INSTRUCTIONS,
         token_verifier=PersonalTokenVerifier(),
         auth=AuthSettings(
             issuer_url=public_url,
             resource_server_url=AnyHttpUrl(f"{str(public_url).rstrip('/')}/mcp"),
             required_scopes=[SCOPE],
+            scopes_supported=[SCOPE],
+            # personal tokens carry no resource; OAuth issues tokens for /mcp only,
+            # which AleBibkaOAuthProvider.authorize checks when the client names it
             validate_token_resource=False,
         ),
     )

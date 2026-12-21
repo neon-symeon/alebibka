@@ -2,6 +2,7 @@
 from .api_token import ApiToken, ApiTokenBase
 from .ingredient import Ingredient, IngredientBase
 from .links import RecipeIngredient, RecipeOccasion, RecipeTag
+from .oauth import OAuthClient, OAuthCode, OAuthRequest
 from .occasion import Occasion, OccasionBase
 from .recipe import Recipe, RecipeBase
 from .shop_section import ShopSection, ShopSectionBase
@@ -13,6 +14,9 @@ __all__ = [
     "ApiTokenBase",
     "Ingredient",
     "IngredientBase",
+    "OAuthClient",
+    "OAuthCode",
+    "OAuthRequest",
     "Occasion",
     "OccasionBase",
     "Recipe",
