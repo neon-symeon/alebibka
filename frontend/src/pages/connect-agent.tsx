@@ -80,23 +80,43 @@ function Consent({ secret }: { secret: string }) {
   )
 }
 
+// the address agents connect to; fixed, so the page shows the same one wherever it is opened
+const MCP_URL = 'https://alebibka.pl/mcp'
+
 function Instructions() {
-  const mcpUrl = `${window.location.origin}/mcp`
+  const antigravityConfig = JSON.stringify({ mcpServers: { alebibka: { url: MCP_URL } } }, null, 2)
   return (
     <div className="mx-auto max-w-2xl space-y-8 pt-10">
       <h1 className="font-heading text-2xl font-semibold leading-tight">Połącz agenta</h1>
       <section className="space-y-2">
-        <h2 className="font-heading text-xl font-semibold">Claude Code</h2>
-        <CopyLine text={`claude mcp add --transport http alebibka ${mcpUrl}`} />
-        <p className="text-sm text-muted-foreground">Potem w Claude Code wpisz /mcp i wybierz alebibka.</p>
-      </section>
-      <section className="space-y-2">
         <h2 className="font-heading text-xl font-semibold">Claude Desktop i claude.ai</h2>
-        <CopyLine text={mcpUrl} />
+        <CopyLine text={MCP_URL} />
         <p className="text-sm text-muted-foreground">
           Settings &gt; Connectors &gt; Add custom connector, wklej adres, zaloguj się i kliknij Zezwól. W części źródeł
           menu nazywa się Customize &gt; Connectors.
         </p>
+      </section>
+      <section className="space-y-2">
+        <h2 className="font-heading text-xl font-semibold">ChatGPT</h2>
+        <CopyLine text={MCP_URL} />
+        <p className="text-sm text-muted-foreground">
+          Plugins &gt; Add &gt; Add custom MCP server. Wpisz dowolną nazwę i wklej adres, zaznacz I understand and want
+          to continue i kliknij Create as a plugin. Zaloguj się i kliknij Zezwól.
+        </p>
+      </section>
+      <section className="space-y-2">
+        <h2 className="font-heading text-xl font-semibold">Antigravity Desktop</h2>
+        <CopyLine text={antigravityConfig} />
+        <p className="text-sm text-muted-foreground">
+          Wklej to do pliku ~/.gemini/config/mcp_config.json (jeśli już coś w nim jest, dopisz tylko wpis alebibka w
+          mcpServers) i uruchom Antigravity ponownie. Potem wejdź w Plugins, wybierz alebibka i kliknij Connect.
+          Zaloguj się: strona aleBibki pokaże kod, który skopiuj i wklej w Antigravity.
+        </p>
+      </section>
+      <section className="space-y-2">
+        <h2 className="font-heading text-xl font-semibold">Claude Code</h2>
+        <CopyLine text={`claude mcp add --transport http alebibka ${MCP_URL}`} />
+        <p className="text-sm text-muted-foreground">Potem w Claude Code wpisz /mcp i wybierz alebibka.</p>
       </section>
     </div>
   )
@@ -113,7 +133,7 @@ function CopyLine({ text }: { text: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <code className="flex-1 overflow-x-auto rounded-lg bg-muted px-3 py-2 text-sm">{text}</code>
+      <code className="flex-1 overflow-x-auto rounded-lg bg-muted px-3 py-2 text-sm whitespace-pre">{text}</code>
       <Button variant="outline" onClick={copy}>
         {copied ? <Check /> : <Copy />}
         {copied ? 'Skopiowano' : 'Kopiuj'}
