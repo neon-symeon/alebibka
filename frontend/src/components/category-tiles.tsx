@@ -7,58 +7,62 @@ import {
   Popcorn,
   Soup,
   TreePine,
+  UtensilsCrossed,
   Warehouse,
   type LucideIcon,
 } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
-// MOCK-UP: occasions come from the API; the meal categories do not exist yet (they will be tags).
-// Icons stand in for the graphics; the circles take the two colours of the logo in turn.
-type Tile = { key: string; name: string; icon: LucideIcon; tone: string; occasion?: string }
+// Occasions come from the API (name and order); the backend knows nothing of icons.
+// The icon sits here under the occasion's slug; a slug without an entry gets FALLBACK_ICON.
+// The circles take the two colours of the logo in turn.
+const ICONS: Record<string, LucideIcon> = {
+  wigilia: TreePine,
+  wielkanoc: Egg,
+  sniadanie: Coffee,
+  obiad: Soup,
+  kolacja: Moon,
+  przekaski: Popcorn,
+  desery: Cake,
+  napoje: CupSoda,
+  przetwory: Warehouse,
+}
+const FALLBACK_ICON = UtensilsCrossed
 
 const GREEN = 'bg-primary/10 text-primary'
 const TERRACOTTA = 'bg-terracotta/15 text-terracotta-text'
 
-const TILES: Tile[] = [
-  { key: 'wigilia', name: 'Wigilia', icon: TreePine, tone: GREEN, occasion: 'wigilia' },
-  { key: 'wielkanoc', name: 'Wielkanoc', icon: Egg, tone: TERRACOTTA, occasion: 'wielkanoc' },
-  { key: 'sniadanie', name: 'Śniadanie', icon: Coffee, tone: GREEN },
-  { key: 'obiad', name: 'Obiad', icon: Soup, tone: TERRACOTTA },
-  { key: 'kolacja', name: 'Kolacja', icon: Moon, tone: GREEN },
-  { key: 'przekaski', name: 'Przekąski', icon: Popcorn, tone: TERRACOTTA },
-  { key: 'desery', name: 'Desery', icon: Cake, tone: GREEN },
-  { key: 'napoje', name: 'Napoje', icon: CupSoda, tone: TERRACOTTA },
-  { key: 'przetwory', name: 'Przetwory', icon: Warehouse, tone: GREEN },
-]
-
-type Props = { active: string | null; onPick: (occasion: string | null) => void }
+type Props = {
+  occasions: { slug: string; name: string }[]
+  active: string | null
+  onPick: (occasion: string | null) => void
+}
 
 // one row of circles scrolled sideways, so the recipes stay on the first screen of a phone
-export function CategoryTiles({ active, onPick }: Props) {
+export function CategoryTiles({ occasions, active, onPick }: Props) {
   return (
     <div className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-2 sm:mx-0 sm:scroll-px-2 sm:px-2">
-      {TILES.map((tile) => {
-        const Icon = tile.icon
-        const selected = tile.occasion !== undefined && tile.occasion === active
+      {occasions.map((occasion, index) => {
+        const Icon = ICONS[occasion.slug] ?? FALLBACK_ICON
+        const selected = occasion.slug === active
         return (
           <button
-            key={tile.key}
+            key={occasion.slug}
             type="button"
-            title={tile.occasion ? undefined : 'Makieta: kategoria jeszcze nie istnieje'}
-            onClick={() => tile.occasion && onPick(selected ? null : tile.occasion)}
+            onClick={() => onPick(selected ? null : occasion.slug)}
             className="group flex w-20 shrink-0 snap-start flex-col items-center gap-2 text-center"
           >
             <span
               className={cn(
                 'flex size-20 items-center justify-center rounded-full transition-transform group-hover:scale-105',
-                tile.tone,
+                index % 2 === 0 ? GREEN : TERRACOTTA,
                 selected && 'ring-4 ring-primary ring-offset-2',
               )}
             >
               <Icon className="size-1/3" strokeWidth={1.5} />
             </span>
-            <span className={cn('text-sm leading-tight', selected && 'font-semibold text-primary')}>{tile.name}</span>
+            <span className={cn('text-sm leading-tight', selected && 'font-semibold text-primary')}>{occasion.name}</span>
           </button>
         )
       })}

@@ -58,7 +58,7 @@ export function RecipeList() {
       ) : (
       <section className="space-y-4">
           <h1 className="font-heading text-2xl font-semibold sm:text-3xl">Wybierz smakowity przepis</h1>
-          <CategoryTiles active={null} onPick={(value) => setFilter('occasion', value)} />
+          <CategoryTiles occasions={occasions.data ?? []} active={null} onPick={(value) => setFilter('occasion', value)} />
           <div className="flex flex-wrap items-center gap-2">
             {tags.data?.map((item) => (
               <Chip key={item.id} active={tag === item.name} onClick={() => setFilter('tag', tag === item.name ? null : item.name)}>
