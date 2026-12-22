@@ -11,7 +11,13 @@ from .types import OptionalText, SlugStr, StrippedStr
 
 class RecipeBase(SQLModel):
     title: StrippedStr = Field(min_length=1, max_length=255)
-    slug: SlugStr = Field(max_length=255, unique=True, index=True)
+    # an example, or /api/docs makes a random one from the pattern, half a screen long
+    slug: SlugStr = Field(
+        max_length=255,
+        unique=True,
+        index=True,
+        schema_extra={"examples": ["barszcz-czerwony-na-zakwasie"]},
+    )
     description: OptionalText = Field(default=None, max_length=2000)
     instructions: OptionalText = None  # one step per line
     time_minutes: int | None = Field(default=None, ge=1)

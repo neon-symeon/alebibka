@@ -8,7 +8,9 @@ from .types import SlugStr, StrippedStr
 class OccasionBase(SQLModel):
     name: StrippedStr = Field(min_length=1, max_length=100)
     # page address, e.g. /okazje/wigilia; made from the name, changed only on request
-    slug: SlugStr = Field(max_length=100, unique=True)
+    slug: SlugStr = Field(
+        max_length=100, unique=True, schema_extra={"examples": ["wigilia"]}
+    )
     position: int = Field(default=0, ge=0)  # order on the list, e.g. by the calendar
 
 

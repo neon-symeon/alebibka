@@ -22,7 +22,9 @@ def lowered(text: ColumnElement[Any] | Mapped[str] | str) -> ColumnElement[str]:
 
 
 class TagBase(SQLModel):
-    name: CamelCaseStr = Field(min_length=1, max_length=100)
+    name: CamelCaseStr = Field(
+        min_length=1, max_length=100, schema_extra={"examples": ["bezGlutenu"]}
+    )
 
 
 class Tag(TagBase, table=True):
